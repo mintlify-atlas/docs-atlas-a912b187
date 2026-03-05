@@ -1,0 +1,137 @@
+---
+title: Introduction
+description: Welcome to BallonTranslator - a deep learning-powered comic and manga translation tool that makes translating comics easy and efficient.
+---
+
+# What is BallonTranslator?
+
+BallonTranslator is a computer-aided comic/manga translation tool powered by deep learning. It automates the tedious parts of comic translation while giving you full control over the final result.
+
+<Note>
+  **Important**: If you're sharing translated results publicly without an experienced human translator reviewing the work, please clearly mark it as machine translation.
+</Note>
+
+## Key Features
+
+BallonTranslator combines powerful automation with flexible editing tools to streamline your translation workflow.
+
+### Fully Automated Translation
+
+<Steps>
+  <Step title="Text Detection">
+    Automatically detects text in comic panels using advanced deep learning models trained specifically for Japanese and English comics.
+  </Step>
+  
+  <Step title="Text Recognition (OCR)">
+    Recognizes and extracts text with support for Japanese, English, Korean, and Chinese characters, including color information.
+  </Step>
+  
+  <Step title="Text Removal">
+    Intelligently removes original text from images using state-of-the-art inpainting algorithms.
+  </Step>
+  
+  <Step title="Translation & Typesetting">
+    Translates text and renders it back onto the image, preserving the original formatting including color, outline, angle, orientation, and alignment.
+  </Step>
+</Steps>
+
+<Tip>
+  The one-click translation works best when all modules are properly configured. English→Chinese and Japanese→English typesetting have been specifically optimized.
+</Tip>
+
+### Image Editing Tools
+
+BallonTranslator includes built-in image editing capabilities:
+
+- **Inpainting Brush**: Remove unwanted text or fix imperfections (similar to Photoshop's spot healing brush)
+- **Rectangle Tool**: Select and remove text regions with automatic background reconstruction
+- **Mask Editing**: Fine-tune text removal results with precise mask editing
+- **Webtoon Support**: Optimized for images with extreme aspect ratios
+
+### Rich Text Editing
+
+Edit translations with professional formatting controls:
+
+- **WYSIWYG Editor**: See exactly how your text will look in real-time
+- **Text Formatting**: Bold, italic, underline, shadows, transparency, and more
+- **Font Style Presets**: Save and reuse formatting configurations
+- **Search & Replace**: Find and replace text across the entire project or current page
+- **Word Document I/O**: Import/export translations to Word documents for collaboration
+
+## Who is BallonTranslator For?
+
+### Fan Translators
+
+Speed up your scanlation workflow with automated detection and translation while maintaining quality through manual review and editing.
+
+### Translation Teams
+
+Collaborate efficiently by exporting to Word documents, distributing work among team members, and importing the results back.
+
+### Personal Use
+
+Quickly translate comics and manga for personal reading, even without translation experience.
+
+### Researchers & Archivists
+
+Batch process large collections of comics with headless mode and command-line automation.
+
+## Supported Languages
+
+**Text Detection**: Japanese, English (and other languages using similar character sets)
+
+**OCR Recognition**: Japanese, English, Korean, Chinese
+
+**Translation**: Supports 15+ translation engines including:
+- Google Translate
+- DeepL
+- Sugoi (Japanese→English)
+- OpenAI-compatible APIs (GPT, Claude, etc.)
+- Sakura-13B-Galgame (offline)
+- And many more
+
+<Accordion title="View all supported translators">
+  - Google Translate
+  - DeepL & DeepLX
+  - Papago
+  - Caiyun (彩云)
+  - Sugoi Translator (offline, Japanese→English)
+  - Sakura-13B-Galgame (offline LLM)
+  - OpenAI-compatible APIs (official and third-party)
+  - m2m100 (offline)
+  - Starriver Cloud (Tuanzi)
+  - And more via plugins
+</Accordion>
+
+## Technology Stack
+
+BallonTranslator is built on:
+
+- **Deep Learning Framework**: PyTorch with CUDA/ROCm support
+- **UI Framework**: PyQt6/PyQt5 for cross-platform compatibility
+- **Text Detection**: Custom-trained models (see [comic-text-detector](https://github.com/dmMaze/comic-text-detector))
+- **Inpainting**: AOT, LaMa, and PatchMatch algorithms
+- **OCR**: manga-image-translator models, manga_ocr, PaddleOCR
+
+<Warning>
+  This project is heavily dependent on [manga-image-translator](https://github.com/zyddnys/manga-image-translator). If you find it useful, please consider supporting their development.
+</Warning>
+
+## Performance
+
+- **GPU Acceleration**: Automatic NVIDIA CUDA or AMD ROCm support when available
+- **Apple Silicon**: Native support for M1/M2/M3 chips with Metal acceleration
+- **Batch Processing**: Process entire folders of images automatically
+- **Headless Mode**: Run without GUI for server deployments
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Get BallonTranslator installed on your system
+  </Card>
+  
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Translate your first comic in under 5 minutes
+  </Card>
+</CardGroup>

@@ -1,97 +1,254 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "BallonTranslator Documentation"
+description: "Deep learning-powered comic and manga translation tool"
+mode: "custom"
 ---
 
-## Setting up
+<div className="relative overflow-hidden dark:bg-[#0f1117] bg-white">
+  {/* Hero Section */}
+  <div className="relative py-20 overflow-hidden" style={{background: 'linear-gradient(135deg, #dc1404 0%, #dc252d 100%)'}}>
+    <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="lg:grid lg:grid-cols-12 lg:gap-8 items-center">
+        <div className="lg:col-span-7">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
+            AI-Powered Comic & Manga Translation
+          </h1>
+          <p className="text-lg sm:text-xl text-white/90 max-w-2xl mb-8">
+            Translate comics and manga automatically with deep learning. One click detection, OCR, inpainting, and typesetting for Japanese, English, and Chinese content.
+          </p>
+          <div className="flex flex-wrap gap-4">
+            <a 
+              href="/quickstart" 
+              className="inline-flex items-center px-6 py-3 rounded-lg font-semibold text-white transition-colors"
+              style={{backgroundColor: '#0a0f1a'}}
+              onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#1a1d27'}
+              onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#0a0f1a'}
+            >
+              Get Started
+              <svg className="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a 
+              href="/installation" 
+              className="inline-flex items-center px-6 py-3 rounded-lg font-semibold text-white border-2 border-white/30 bg-white/10 hover:bg-white/20 transition-colors"
+            >
+              Installation Guide
+            </a>
+          </div>
+        </div>
+        <div className="hidden lg:block lg:col-span-5 mt-12 lg:mt-0">
+          <div className="relative">
+            <img 
+              src="https://raw.githubusercontent.com/dmMaze/BallonsTranslator/dev/doc/src/ui0.jpg" 
+              alt="BallonTranslator interface preview showing manga translation in action"
+              className="rounded-lg shadow-2xl w-full h-auto"
+              noZoom
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-Get your documentation site up and running in minutes.
+  {/* Quick Start Section */}
+  <div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+    <h2 className="text-3xl font-bold dark:text-white text-gray-900 mb-3">Quick Start</h2>
+    <p className="text-base dark:text-gray-400 text-gray-600 mb-8">Get up and running with BallonTranslator in minutes</p>
+    
+    <Steps>
+      <Step title="Install Python and Git">
+        Download and install [Python](https://www.python.org/downloads/release/python-31011) (≤ 3.12) and [Git](https://git-scm.com/downloads). Avoid the Microsoft Store version of Python.
+        
+        ```bash
+        # Verify installation
+        python3 --version
+        git --version
+        ```
+      </Step>
+      
+      <Step title="Clone and Launch">
+        Clone the repository and run the launcher. The first run will automatically install dependencies and download AI models.
+        
+        ```bash
+        # Clone the repository
+        git clone https://github.com/dmMaze/BallonsTranslator.git
+        cd BallonsTranslator
+        
+        # Launch the application
+        python3 launch.py
+        ```
+        
+        <Note>
+          The first launch may take 5-10 minutes to download required models (approximately 1-2GB). If downloads fail, manually download the `data` folder from [MEGA](https://mega.nz/folder/gmhmACoD#dkVlZ2nphOkU5-2ACb5dKw) or [Google Drive](https://drive.google.com/drive/folders/1uElIYRLNakJj-YS0Kd3r3HE-wzeEvrWd?usp=sharing).
+        </Note>
+      </Step>
+      
+      <Step title="Configure and Translate">
+        On first run, configure your source and target languages in the settings panel. Open a folder containing manga/comic images and click **Run** to start automatic translation.
+        
+        <Accordion title="Example Output">
+          The translation pipeline will:
+          1. Detect text regions using deep learning
+          2. Extract text with OCR
+          3. Remove original text using inpainting
+          4. Translate text to your target language
+          5. Render translated text with automatic typesetting
+        </Accordion>
+      </Step>
+    </Steps>
+  </div>
 
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
+  {/* Key Features Section */}
+  <div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+    <h2 className="text-3xl font-bold dark:text-white text-gray-900 mb-3">Core Capabilities</h2>
+    <p className="text-base dark:text-gray-400 text-gray-600 mb-8">Everything you need for professional manga translation</p>
+    
+    <CardGroup cols={2}>
+      <Card title="Automated Translation" icon="wand-magic-sparkles" href="/features/automated-translation">
+        One-click pipeline for detection, OCR, inpainting, translation, and typesetting with automatic formatting estimation.
+      </Card>
+      <Card title="Image Editing" icon="paintbrush" href="/features/image-editing">
+        Mask editing and AI-powered inpainting tools to cleanly remove text and restore backgrounds.
+      </Card>
+      <Card title="Text Editing" icon="pen-to-square" href="/features/text-editing">
+        WYSIWYG rich text editor with font presets, search & replace, and Word document import/export.
+      </Card>
+      <Card title="15+ Translators" icon="language" href="/modules/translators">
+        Google, DeepL, ChatGPT, Sakura-13B, Sugoi, and more translation engines with custom API support.
+      </Card>
+      <Card title="Multiple OCR Engines" icon="text" href="/modules/ocr">
+        manga-ocr, MIT models, PaddleOCR, and cloud services for accurate text recognition.
+      </Card>
+      <Card title="GPU Acceleration" icon="microchip" href="/advanced/gpu-acceleration">
+        CUDA and ROCm support for fast processing with NVIDIA and AMD graphics cards.
+      </Card>
+    </CardGroup>
+  </div>
 
-## Make it yours
+  {/* Explore by Module Section */}
+  <div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+    <h2 className="text-3xl font-bold dark:text-white text-gray-900 mb-3">Explore by Module</h2>
+    <p className="text-base dark:text-gray-400 text-gray-600 mb-8">Deep dive into each component of the translation pipeline</p>
+    
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <a href="/modules/text-detection" className="group block rounded-2xl border dark:border-[#27272a] border-gray-200 dark:hover:border-[#dc1404] hover:border-[#dc1404] overflow-hidden no-underline transition-colors">
+        <div className="h-56 overflow-hidden dark:bg-[#1a1d27] bg-gray-50 flex items-center justify-center">
+          <svg className="w-20 h-20 dark:text-gray-600 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <div className="p-6 dark:bg-[#1a1d27] bg-white">
+          <h3 className="text-base font-semibold dark:text-white text-gray-900 mb-2">Text Detection</h3>
+          <p className="text-sm dark:text-gray-400 text-gray-600 mb-3">Deep learning models for detecting text in Japanese, English, and Chinese manga/comics.</p>
+          <div className="flex items-center text-sm dark:text-gray-400 text-gray-600 dark:group-hover:text-[#dc1404] group-hover:text-[#dc1404] transition-colors">
+            Learn more
+            <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+        </div>
+      </a>
 
-Design a docs site that looks great and empowers your users.
+      <a href="/modules/ocr" className="group block rounded-2xl border dark:border-[#27272a] border-gray-200 dark:hover:border-[#dc1404] hover:border-[#dc1404] overflow-hidden no-underline transition-colors">
+        <div className="h-56 overflow-hidden dark:bg-[#1a1d27] bg-gray-50 flex items-center justify-center">
+          <svg className="w-20 h-20 dark:text-gray-600 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+        </div>
+        <div className="p-6 dark:bg-[#1a1d27] bg-white">
+          <h3 className="text-base font-semibold dark:text-white text-gray-900 mb-2">OCR Engines</h3>
+          <p className="text-sm dark:text-gray-400 text-gray-600 mb-3">Multiple OCR backends including manga-ocr, MIT models, and PaddleOCR for text extraction.</p>
+          <div className="flex items-center text-sm dark:text-gray-400 text-gray-600 dark:group-hover:text-[#dc1404] group-hover:text-[#dc1404] transition-colors">
+            Learn more
+            <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+        </div>
+      </a>
 
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
-  </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
-  </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
-  </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
-  </Card>
-</Columns>
+      <a href="/modules/inpainting" className="group block rounded-2xl border dark:border-[#27272a] border-gray-200 dark:hover:border-[#dc1404] hover:border-[#dc1404] overflow-hidden no-underline transition-colors">
+        <div className="h-56 overflow-hidden dark:bg-[#1a1d27] bg-gray-50 flex items-center justify-center">
+          <svg className="w-20 h-20 dark:text-gray-600 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+          </svg>
+        </div>
+        <div className="p-6 dark:bg-[#1a1d27] bg-white">
+          <h3 className="text-base font-semibold dark:text-white text-gray-900 mb-2">Inpainting</h3>
+          <p className="text-sm dark:text-gray-400 text-gray-600 mb-3">AI-powered text removal with AOT, LAMA, and PatchMatch algorithms for clean backgrounds.</p>
+          <div className="flex items-center text-sm dark:text-gray-400 text-gray-600 dark:group-hover:text-[#dc1404] group-hover:text-[#dc1404] transition-colors">
+            Learn more
+            <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+        </div>
+      </a>
 
-## Create beautiful pages
+      <a href="/modules/translators" className="group block rounded-2xl border dark:border-[#27272a] border-gray-200 dark:hover:border-[#dc1404] hover:border-[#dc1404] overflow-hidden no-underline transition-colors">
+        <div className="h-56 overflow-hidden dark:bg-[#1a1d27] bg-gray-50 flex items-center justify-center">
+          <svg className="w-20 h-20 dark:text-gray-600 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+          </svg>
+        </div>
+        <div className="p-6 dark:bg-[#1a1d27] bg-white">
+          <h3 className="text-base font-semibold dark:text-white text-gray-900 mb-2">Translators</h3>
+          <p className="text-sm dark:text-gray-400 text-gray-600 mb-3">15+ translation services including Google, DeepL, ChatGPT, Sakura-13B, and custom APIs.</p>
+          <div className="flex items-center text-sm dark:text-gray-400 text-gray-600 dark:group-hover:text-[#dc1404] group-hover:text-[#dc1404] transition-colors">
+            Learn more
+            <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
 
-Everything you need to create world-class documentation.
+  {/* Advanced Features Section */}
+  <div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+    <h2 className="text-3xl font-bold dark:text-white text-gray-900 mb-3">Advanced Features</h2>
+    <p className="text-base dark:text-gray-400 text-gray-600 mb-8">Power user capabilities and customization options</p>
+    
+    <CardGroup cols={2}>
+      <Card title="Headless Mode" icon="terminal" href="/advanced/headless-mode">
+        Run batch translations from the command line without the GUI for automated workflows.
+      </Card>
+      <Card title="Custom Translators" icon="plug" href="/advanced/custom-translators">
+        Add your own translation services by implementing a simple two-method interface.
+      </Card>
+      <Card title="Configuration" icon="gear" href="/advanced/configuration">
+        Fine-tune detection, OCR, inpainting, and typesetting parameters in config.json.
+      </Card>
+      <Card title="API Reference" icon="code" href="/api/base-module">
+        Integrate BallonTranslator modules into your own Python applications.
+      </Card>
+    </CardGroup>
+  </div>
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
-
-## Need inspiration?
-
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+  {/* Closing CTA */}
+  <div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+    <div className="rounded-2xl dark:bg-[#1a1d27] bg-gray-50 dark:border-[#27272a] border border-gray-200 p-8 sm:p-12 text-center">
+      <h2 className="text-2xl sm:text-3xl font-bold dark:text-white text-gray-900 mb-4">
+        Ready to translate your first manga?
+      </h2>
+      <p className="text-base dark:text-gray-400 text-gray-600 max-w-2xl mx-auto mb-8">
+        Follow our quickstart guide to install BallonTranslator and run your first automated translation in minutes.
+      </p>
+      <a 
+        href="/quickstart" 
+        className="inline-flex items-center px-6 py-3 rounded-lg font-semibold text-white transition-colors"
+        style={{backgroundColor: '#dc1404'}}
+        onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#dc252d'}
+        onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#dc1404'}
+      >
+        Get Started Now
+        <svg className="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</div>

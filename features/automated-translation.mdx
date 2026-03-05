@@ -1,0 +1,181 @@
+---
+title: 'Automated Translation'
+description: 'One-click machine translation pipeline with intelligent text rendering'
+---
+
+## Overview
+
+BallonTranslator's automated translation system combines four AI-powered modules to deliver complete manga/comic translation in a single click:
+
+1. **Text Detection** - Locate text regions in images
+2. **OCR (Optical Character Recognition)** - Extract and recognize text
+3. **Machine Translation** - Translate extracted text
+4. **Inpainting** - Remove original text from images
+
+<Note>
+The final quality depends on the combined performance of all four modules. Results work best with Japanese manga and Western comics.
+</Note>
+
+## Running Auto-Translation
+
+<Steps>
+  <Step title="Configure Languages">
+    Set your **source language** and **target language** in the bottom toolbar before starting translation.
+  </Step>
+
+  <Step title="Open Project">
+    Open a folder containing manga/comic images. BallonTranslator will load all images automatically.
+  </Step>
+
+  <Step title="Click Run">
+    Click the **Run** button in the left sidebar or use the **Run** menu to start the translation pipeline.
+    
+    The system will:
+    - Detect text regions automatically
+    - Extract text using OCR
+    - Translate text to your target language
+    - Inpaint (remove) original text
+    - Render translated text with intelligent formatting
+  </Step>
+
+  <Step title="Review Results">
+    Check the translated page. Use **A/D** or **PageUp/PageDown** to navigate between pages.
+  </Step>
+</Steps>
+
+## Intelligent Text Rendering
+
+The translation system automatically estimates and applies formatting based on the original text layout:
+
+### Automatic Detection
+- **Color** - Text and outline colors are extracted from original
+- **Angle** - Text rotation is preserved
+- **Alignment** - Horizontal/vertical orientation detected
+- **Font Size** - Adjusted to fit text balloons
+
+### Optimized Layouts
+
+<Info>
+**Japanese → English**: Text layout references extracted background balloons
+
+**English → Chinese**: Chinese text uses pkuseg for intelligent line breaking
+
+**Japanese → Chinese**: Vertical layout optimization (under development)
+</Info>
+
+## Customizing Translation Output
+
+You can control how translated text is rendered:
+
+### Using Global Font Format
+
+By default, the program automatically determines text formatting. To use custom global settings:
+
+<Steps>
+  <Step title="Open Settings">
+    Navigate to **Settings Panel → Lettering** menu
+  </Step>
+
+  <Step title="Enable Global Format">
+    Check **"Use global font format"** to override automatic formatting
+  </Step>
+
+  <Step title="Set Global Format">
+    The global font format is what appears in the right font panel when no text blocks are selected:
+    
+    ![Global Font Format](https://raw.githubusercontent.com/dmMaze/BallonsTranslator/dev/doc/src/global_font_format.png)
+    
+    Adjust font family, size, color, stroke, and other properties.
+  </Step>
+
+  <Step title="Re-run Translation">
+    Run the translation again to apply your custom formatting.
+  </Step>
+</Steps>
+
+### Module Configuration
+
+Each automation module can be configured individually:
+
+- **Text Detector** - Choose detection model and adjust sensitivity
+- **OCR** - Select OCR engine and enable font detection
+- **Translator** - Configure API keys, select translation service
+- **Inpainter** - Choose inpainting algorithm
+
+<Tip>
+Access module settings by clicking the **gear icon** next to each module selector in the bottom toolbar.
+</Tip>
+
+## Selective Module Execution
+
+You can enable/disable individual modules from the **Run** menu:
+
+- **Enable/Disable Detection** - Toggle text detection
+- **Enable/Disable OCR** - Toggle text recognition  
+- **Enable/Disable Translation** - Toggle machine translation
+- **Enable/Disable Inpainting** - Toggle text removal
+
+<Info>
+With all modules disabled, clicking **Run** will re-render existing text blocks using current font settings and lettering configuration.
+</Info>
+
+## Translation Workflow Demo
+
+![One-Click Translation](https://raw.githubusercontent.com/dmMaze/BallonsTranslator/dev/doc/src/run.gif)
+
+## Batch Processing (Headless Mode)
+
+For processing multiple directories without GUI:
+
+```bash
+python launch.py --headless --exec_dirs "[DIR_1],[DIR_2]..."
+```
+
+<Note>
+All settings (detection model, source/target language, etc.) are loaded from `config/config.json`.
+
+If rendered font sizes are incorrect, specify Logical DPI using `--ldpi` (usually 96 or 72).
+</Note>
+
+## Supported Languages
+
+### Detection
+- Japanese (and similar block characters)
+- English
+- Third-party: Dangosoft OCR (requires account)
+
+### Translation Services
+
+BallonTranslator supports multiple translation engines:
+
+- Google Translate (requires proxy in mainland China)
+- DeepL
+- Caiyun (requires token)
+- Papago
+- Sugoi (offline, Japanese→English only)
+- Sakura-13B-Galgame (local LLM)
+- OpenAI-compatible APIs
+- m2m100 (offline multilingual)
+
+<Warning>
+Google Translate has closed China service. Mainland users need to set up a global proxy and change the URL to `*.com` in settings.
+</Warning>
+
+## Performance Tips
+
+- **GPU Acceleration**: Automatically enabled for NVIDIA GPUs and Apple Silicon
+- **First Run**: Models download automatically on first execution
+- **Accuracy**: Works best with simple backgrounds and clear text
+- **Complex Pages**: May require manual editing for complex backgrounds or overlapping text
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Image Editing" icon="paintbrush" href="/features/image-editing">
+    Learn to manually fix inpainting using brush and rectangle tools
+  </Card>
+  
+  <Card title="Text Editing" icon="font" href="/features/text-editing">
+    Edit and format translated text with the rich text editor
+  </Card>
+</CardGroup>

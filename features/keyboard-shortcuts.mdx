@@ -1,0 +1,281 @@
+---
+title: 'Keyboard Shortcuts'
+description: 'Complete reference of all keyboard shortcuts in BallonTranslator'
+---
+
+## Overview
+
+BallonTranslator provides extensive keyboard shortcuts for efficient workflow. This page lists all available shortcuts organized by category.
+
+<Note>
+Shortcuts work globally unless specified otherwise. Some shortcuts only work in specific modes (Text Edit, Paint Mode, etc.).
+</Note>
+
+## Navigation
+
+### Page Navigation
+
+| Shortcut | Action | Notes |
+|----------|--------|-------|
+| `A` or `PageUp` | Previous page | Also switches to previous text block when editing |
+| `D` or `PageDown` | Next page | Also switches to next text block when editing |
+| `Ctrl+F` | Page search | Search text on current page |
+| `Ctrl+G` | Global search | Search across all pages |
+
+<Warning>
+When a text block is being edited, `A` and `D` keys will type the letter instead of changing pages. Use `PageUp`/`PageDown` or finish editing first.
+</Warning>
+
+### Canvas Navigation
+
+| Shortcut | Action |
+|----------|--------|
+| `Ctrl+Plus` or `Ctrl+Wheel Up` | Zoom in |
+| `Ctrl+Minus` or `Ctrl+Wheel Down` | Zoom out |
+| `Middle Mouse Button + Drag` | Pan canvas |
+| `0-9` | Set active layer transparency (0%, 10%, 20%...90%) |
+
+### Text Block Navigation
+
+| Shortcut | Action | Mode |
+|----------|--------|------|
+| `Alt+Arrow Keys` or `Alt+WASD` | Switch between text blocks | Text Edit Mode |
+| `PageUp` / `PageDown` | Previous/Next text block | While editing text |
+| `Esc` | Exit text editing | While editing text |
+
+## Editing
+
+### Undo/Redo
+
+| Shortcut | Action |
+|----------|--------|
+| `Ctrl+Z` | Undo |
+| `Ctrl+Y` or `Ctrl+Shift+Z` | Redo |
+
+<Info>
+Undo/redo stacks are separate for drawing operations and text operations. The stack clears when switching pages.
+</Info>
+
+### Text Formatting
+
+| Shortcut | Action | Mode |
+|----------|--------|------|
+| `Ctrl+B` | Bold | Text Edit Mode |
+| `Ctrl+I` | Italic | Text Edit Mode |
+| `Ctrl+U` | Underline | Text Edit Mode |
+
+### Selection
+
+| Shortcut | Action | Mode |
+|----------|--------|------|
+| `Ctrl+A` | Select all text blocks | Text Edit Mode |
+| `Ctrl+Click` | Add/remove text block from selection | Text Edit Mode |
+| `Shift+Click` | Select range of text blocks | Text Edit Mode |
+
+### Copy/Paste
+
+| Shortcut | Action | Mode |
+|----------|--------|------|
+| `Ctrl+C` | Copy selected text blocks | Text Edit Mode |
+| `Ctrl+V` | Paste text blocks | Text Edit Mode |
+| `Ctrl+Shift+C` | Copy source text only | Text Edit Mode |
+| `Ctrl+Shift+V` | Paste source text only | Text Edit Mode |
+
+### Delete
+
+| Shortcut | Action | Mode |
+|----------|--------|------|
+| `Ctrl+D` | Delete selected text blocks | Text Edit Mode |
+| `Delete` | Delete selected text blocks | Text Edit Mode |
+| `Ctrl+Shift+D` | Delete and recover original text | Text Edit Mode |
+
+<Accordion title="Delete vs Delete and Recover">
+**Delete** (`Ctrl+D`): Removes the text block and keeps the inpainted background.
+
+**Delete and Recover** (`Ctrl+Shift+D`): Removes the text block AND restores the original image in that region (reverses inpainting).
+</Accordion>
+
+## Mode Switching
+
+| Shortcut | Action |
+|----------|--------|
+| `T` | Toggle Text Edit Mode |
+| `W` | Toggle Text Block Creation Mode |
+| `P` | Toggle Paint Mode |
+
+## Drawing Tools
+
+<Info>
+These shortcuts only work when Paint Mode is active.
+</Info>
+
+| Shortcut | Tool |
+|----------|------|
+| `H` | Hand Tool (pan) |
+| `J` | Inpaint Brush |
+| `B` | Pen Tool |
+| `R` | Rectangle Tool |
+| `Alt+Click+Drag` | Adjust brush size (when using Pen or Inpaint tool) |
+
+### Rectangle Tool
+
+| Shortcut | Action | Context |
+|----------|--------|----------|
+| `Space` | Execute inpaint | After drawing rectangle |
+| `Ctrl+D` | Delete rectangle | After drawing rectangle |
+
+## File Operations
+
+| Shortcut | Action |
+|----------|--------|
+| `Ctrl+O` | Open folder/project |
+| `Ctrl+S` | Save project |
+
+## Run Menu
+
+| Shortcut | Action |
+|----------|--------|
+| `Ctrl+Shift+M` | Open Merge Tool | Merge overlapping text regions |
+
+## Special Functions
+
+### Translation and Processing
+
+These actions are available via right-click context menu:
+
+- **Translate**: Run translation on selected blocks
+- **OCR**: Run OCR on selected blocks  
+- **OCR and translate**: Run both OCR and translation
+- **OCR, translate and inpaint**: Full pipeline on selected blocks
+- **Inpaint**: Run inpainting on selected blocks
+
+### Layout Operations
+
+Right-click context menu in Text Edit Mode:
+
+- **Apply font formatting**: Apply format panel settings to selection
+- **Auto layout**: Automatically adjust text positioning and sizing
+- **Reset Angle**: Reset text rotation to 0°
+- **Squeeze**: Compress text to fit in balloon
+
+## Text Editor Shortcuts
+
+When editing text in the source/translation editors:
+
+| Shortcut | Action |
+|----------|--------|
+| `Enter` | Insert line break |
+| `Ctrl+Z` | Undo text change |
+| `Ctrl+Y` | Redo text change |
+
+## Canvas Interaction
+
+### Mouse Controls
+
+| Action | Result | Mode |
+|--------|--------|------|
+| `Right-Click + Drag` | Create text block | Text Edit + Text Block Mode |
+| `Left-Click + Drag` | Draw/Paint | Paint Mode with Pen/Inpaint tool |
+| `Right-Click + Drag` | Erase | Paint Mode with Pen/Inpaint tool |
+| `Left-Click + Drag` | Create inpaint rectangle | Paint Mode with Rectangle tool |
+| `Right-Click + Drag` | Create erase rectangle | Paint Mode with Rectangle tool |
+| `Middle-Click + Drag` | Pan canvas | All modes |
+
+### Text Block Manipulation
+
+| Action | Result |
+|--------|--------|
+| `Click + Drag` | Move text block |
+| `Arrow Keys` | Nudge text block position |
+| `Drag Corner Handle` | Resize text block |
+| `Drag Rotation Handle` | Rotate text block |
+
+## Advanced Tips
+
+<Tip>
+**Hold Ctrl while painting**: Paint multiple strokes before running inpainting. Useful for covering large or complex text regions.
+</Tip>
+
+<Tip>
+**Transparency shortcuts (0-9)**:
+- In **Text Edit Mode**: Adjusts text layer transparency
+- In **Paint Mode**: Adjusts original image transparency
+- Press `0` twice to toggle between 0% and 100%
+</Tip>
+
+<Tip>
+**Quick text block switching**: Use `Alt+WASD` as an alternative to arrow keys for navigating text blocks - helpful if arrow keys are far from your hand position.
+</Tip>
+
+## Customizing Shortcuts
+
+Currently, most keyboard shortcuts are hardcoded and cannot be customized. The exception is:
+
+- **SalaDict Shortcut**: Configurable in Settings → Editor → Shortcut (default: `Alt+W`)
+
+<Note>
+Future versions may add customizable shortcuts. Check the GitHub repository for updates.
+</Note>
+
+## Context-Dependent Behavior
+
+Some shortcuts behave differently based on context:
+
+### A and D Keys
+
+- **Default**: Previous/Next page
+- **When editing text**: Types the letter
+- **When text editor is focused**: Switches between text blocks (only with Alt modifier)
+
+### 0-9 Number Keys
+
+- **Text Edit Mode**: Adjusts text layer transparency  
+- **Paint Mode**: Adjusts original image transparency
+- **When editing text**: Types the number
+
+### Ctrl+D
+
+- **Text Edit Mode**: Deletes selected text blocks
+- **Paint Mode with Rectangle Tool**: Deletes drawn rectangle before inpainting
+
+## Quick Reference Card
+
+### Most Common Shortcuts
+
+```
+Navigation:
+  A/D or PageUp/PageDown - Previous/Next page
+  Ctrl+F - Page search
+  Ctrl+G - Global search
+  Ctrl+Plus/Minus - Zoom
+
+Editing:
+  Ctrl+Z/Y - Undo/Redo
+  Ctrl+A - Select all
+  Ctrl+C/V - Copy/Paste
+  Ctrl+B/I/U - Bold/Italic/Underline
+  Ctrl+D - Delete
+
+Modes:
+  T - Text Edit Mode
+  W - Text Block Mode  
+  P - Paint Mode
+
+Tools (Paint Mode):
+  H - Hand
+  J - Inpaint Brush
+  B - Pen
+  R - Rectangle
+```
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Text Editing" icon="font" href="/features/text-editing">
+    Learn about text editing features
+  </Card>
+  
+  <Card title="Image Editing" icon="paintbrush" href="/features/image-editing">
+    Explore image editing tools
+  </Card>
+</CardGroup>

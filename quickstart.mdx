@@ -1,80 +1,476 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quick Start
+description: Translate your first comic in under 5 minutes with this step-by-step guide.
 ---
 
-## Get started in three steps
+# Quick Start Guide
 
-Get your documentation site running locally and make your first customization.
-
-### Step 1: Set up your local environment
-
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 2: Deploy your changes
-
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
-
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
-
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 3: Go live
-
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
-
-## Next steps
-
-Now that you have your docs running, explore these key features:
-
-<CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
-</CardGroup>
+This guide will walk you through translating your first comic or manga with BallonTranslator. By the end, you'll have a fully translated page ready to view.
 
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+  **Before you begin**: Make sure you've completed the [installation](/installation) and have BallonTranslator running.
 </Note>
+
+## Your First Translation
+
+<Steps>
+  <Step title="Launch the Application">
+    Run BallonTranslator from your terminal or command prompt:
+    
+    ```bash
+    # From source:
+    python launch.py
+    
+    # Or on Windows with pre-packaged version:
+    # Double-click launch_win.bat
+    ```
+    
+    <Tip>
+      Always run from a terminal/command prompt so you can see progress messages and any errors that occur.
+    </Tip>
+  </Step>
+  
+  <Step title="Configure Language Settings">
+    On first launch, configure your translation settings:
+    
+    1. Click the **Settings icon** (⚙️) in the toolbar
+    2. Under **Translation**, select:
+       - **Source Language**: The language of the original comic (e.g., Japanese, English)
+       - **Target Language**: The language you want to translate to (e.g., English, Chinese)
+    3. Choose a **Translator** from the dropdown:
+       - For online: **Google Translate** (free, no setup)
+       - For offline: **m2m100** (requires model download)
+       - For best quality: **DeepL** (requires API key)
+    
+    <img src="/images/config-panel.png" alt="Settings Panel" />
+    
+    4. Click **Save** or **Apply**
+  </Step>
+  
+  <Step title="Open Your Comic Folder">
+    Click the **Folder icon** (📁) in the toolbar and select a folder containing comic/manga images.
+    
+    ```bash
+    # Your folder structure should look like:
+    my-comic/
+    ├── page_001.jpg
+    ├── page_002.jpg
+    ├── page_003.jpg
+    └── ...
+    ```
+    
+    <Note>
+      Supported image formats: JPG, PNG, WEBP, BMP, and more. The application will load all images in the folder.
+    </Note>
+  </Step>
+  
+  <Step title="Run Automatic Translation">
+    1. Click the **Run** button in the toolbar
+    2. Wait for the translation to complete
+    
+    <img src="/images/run-demo.gif" alt="Running Translation" />
+    
+    <Accordion title="What happens during translation?">
+      BallonTranslator processes the image through four stages:
+      
+      1. **Text Detection**: Locates all text regions in the image
+      2. **OCR**: Recognizes and extracts the text
+      3. **Inpainting**: Removes the original text from the image
+      4. **Translation & Rendering**: Translates and renders new text with matched formatting
+      
+      Progress is shown in the terminal and status bar.
+    </Accordion>
+    
+    <Warning>
+      First-time processing may take a few minutes as models are loaded into memory. Subsequent pages will be faster.
+    </Warning>
+  </Step>
+  
+  <Step title="Review and Edit Results">
+    After translation completes:
+    
+    1. Review the translated text on the image
+    2. Use **A/D keys** or **Page Up/Down** to navigate between pages
+    3. Click any text block to edit it
+    4. Adjust formatting using the right-side panel
+    
+    The translated page is automatically saved!
+  </Step>
+</Steps>
+
+## Navigation and Basic Controls
+
+Master these essential shortcuts to work efficiently:
+
+### Page Navigation
+
+```bash
+A or Page Up     # Previous page
+D or Page Down   # Next page
+```
+
+### Viewing
+
+```bash
+Ctrl + +         # Zoom in
+Ctrl + -         # Zoom out
+Scroll Wheel     # Zoom in/out
+0-9             # Adjust text layer opacity (0=transparent, 9=opaque)
+```
+
+### Editing Modes
+
+```bash
+T               # Switch to Text Editing mode
+P               # Switch to Image Editing mode (inpainting)
+W               # Create new text block (drag with right mouse button)
+```
+
+### Undo/Redo
+
+```bash
+Ctrl + Z        # Undo
+Ctrl + Shift + Z # Redo (or Ctrl + Y)
+```
+
+<Warning>
+  The undo stack clears when you change pages. Make sure you're happy with edits before navigating away.
+</Warning>
+
+## Editing Text
+
+After automatic translation, you'll often want to refine the results.
+
+### Basic Text Editing
+
+<Steps>
+  <Step title="Select Text Block">
+    Press **T** to enter Text Editing mode, then click any text block to select it.
+    
+    <Tip>
+      Use **Alt + Arrow Keys** or **Alt + WASD** to quickly switch between text blocks without using the mouse.
+    </Tip>
+  </Step>
+  
+  <Step title="Edit the Text">
+    The text editor appears on the right side. Simply type to change the translation.
+    
+    <img src="/images/text-edit-demo.gif" alt="Text Editing" />
+  </Step>
+  
+  <Step title="Format the Text">
+    Use the formatting panel to adjust:
+    - **Font**: Choose from system fonts
+    - **Size**: Adjust text size
+    - **Color**: Change text color
+    - **Bold/Italic/Underline**: Apply text styles
+    - **Alignment**: Left, center, right, or justified
+    
+    Keyboard shortcuts for formatting:
+    ```bash
+    Ctrl + B    # Bold
+    Ctrl + I    # Italic
+    Ctrl + U    # Underline
+    ```
+  </Step>
+  
+  <Step title="Apply Effects">
+    In the **Effects** section:
+    - Add **shadows** for better readability
+    - Adjust **transparency**
+    - Add **outlines** (stroke)
+  </Step>
+</Steps>
+
+### Creating New Text Blocks
+
+To add translation for text the auto-detection missed:
+
+1. Press **W** to activate text block creation mode
+2. **Right-click and drag** on the canvas to draw a text box
+3. Type your translation
+4. Format as needed
+
+<img src="/images/text-edit-demo.gif" alt="Creating Text Blocks" />
+
+### Batch Editing
+
+Edit multiple text blocks at once:
+
+1. Press **Ctrl + A** to select all text blocks
+2. Or **Shift + Click** to select multiple blocks
+3. Change formatting in the panel - it applies to all selected blocks
+
+<img src="/images/batch-format-demo.gif" alt="Batch Formatting" />
+
+## Image Editing (Inpainting)
+
+Sometimes automatic text removal isn't perfect. You can manually fix it:
+
+### Using the Inpainting Brush
+
+<Steps>
+  <Step title="Enter Image Editing Mode">
+    Press **P** to switch to image editing mode.
+  </Step>
+  
+  <Step title="Paint Over Text">
+    - **Left-click and drag** to mark areas that need inpainting
+    - **Right-click and drag** to erase inpainting marks
+  </Step>
+  
+  <Step title="Apply Inpainting">
+    - Press **Spacebar** or click **Inpaint** button
+    - The algorithm fills in the marked areas with reconstructed background
+    
+    <img src="/images/inpaint-demo.gif" alt="Inpainting Tool" />
+  </Step>
+  
+  <Step title="Adjust Transparency">
+    Use the slider in the bottom-right to adjust original image transparency and see your edits clearly.
+  </Step>
+</Steps>
+
+### Using the Rectangle Tool
+
+For faster text removal on simple backgrounds:
+
+<img src="/images/rect-tool-demo.gif" alt="Rectangle Tool" />
+
+1. Select **Rectangle Tool** in the toolbar
+2. **Left-click and drag** to draw a rectangle over text
+3. Release to automatically remove text (if "Auto" is checked)
+4. Try **Method 1** or **Method 2** for different results
+5. **Right-click and drag** to erase inpainting results
+
+<Tip>
+  Draw the rectangle slightly larger than the text for best results. Both methods work differently - experiment to see which works better for your image.
+</Tip>
+
+## Search and Replace
+
+Find and fix translation mistakes across multiple pages:
+
+### Search in Current Page
+
+```bash
+Ctrl + F    # Open search in current page
+```
+
+### Global Search
+
+```bash
+Ctrl + G    # Search across all pages in project
+```
+
+The search dialog supports:
+- Find text in original or translation
+- Replace single occurrence
+- Replace all occurrences
+- Case-sensitive search
+
+## Exporting Your Work
+
+### Save Individual Images
+
+Translated images are automatically saved to your project folder:
+
+```bash
+my-comic/
+├── page_001.jpg           # Original
+├── page_001_translated.jpg # Translated version
+├── page_001.json          # Translation data
+└── ...
+```
+
+### Export to Word Document
+
+For collaboration or review:
+
+1. Go to **File** → **Export** → **Word Document**
+2. Share the document with translators
+3. Import it back: **File** → **Import** → **Word Document**
+
+## Advanced: Settings Panel
+
+Fine-tune the automatic translation process:
+
+<img src="/images/config-panel.png" alt="Configuration Panel" />
+
+### Text Detection Settings
+
+- **Model**: Choose detection model (default works for most manga/comics)
+- **Threshold**: Adjust sensitivity (lower = detects more, higher = more selective)
+
+### OCR Settings
+
+- **OCR Model**: Choose recognition model based on source language
+- **Enable Font Detection**: Automatically detect original fonts (experimental)
+
+### Inpainting Settings
+
+- **Method**: Choose inpainting algorithm (AOT, LaMa, PatchMatch)
+- **Device**: CPU or CUDA (GPU)
+
+### Translation Settings
+
+- **Translator**: Select translation service
+- **API Keys**: Configure for services like DeepL, OpenAI
+
+### Typesetting Settings
+
+Control how translated text is rendered:
+
+- **Font Size**: "Decide by program" (automatic) or "Use global setting"
+- **Font Color**: "Decide by program" (matches original) or "Use global setting"
+- **Alignment**: "Decide by program" or "Use global setting"
+
+<Note>
+  **Global settings** are the formats shown in the right panel when no text block is selected.
+</Note>
+
+## Tips for Best Results
+
+<AccordionGroup>
+  <Accordion title="Improve translation quality">
+    1. **Use better translators**: DeepL or GPT-4 produce more natural translations than Google
+    2. **Review and edit**: Always review machine translations - they're not perfect
+    3. **Understand context**: Manual editing for idioms and cultural references improves quality
+  </Accordion>
+  
+  <Accordion title="Speed up processing">
+    1. **Enable GPU**: Make sure CUDA/ROCm is properly configured
+    2. **Load models on demand**: Enable in settings to reduce memory usage
+    3. **Batch process**: Use headless mode for processing many files:
+    
+    ```bash
+    python launch.py --headless --exec_dirs "/path/to/comic1,/path/to/comic2"
+    ```
+  </Accordion>
+  
+  <Accordion title="Handle difficult pages">
+    1. **Vertical text**: Japanese vertical text (tategaki) may need manual adjustment
+    2. **Stylized fonts**: Very decorative text may not be detected well
+    3. **Complex backgrounds**: Use multiple inpainting attempts with different methods
+    4. **Small text**: Increase detection sensitivity in settings
+  </Accordion>
+  
+  <Accordion title="Organize your workflow">
+    1. **Use projects**: Keep each manga/comic in its own folder
+    2. **Save frequently**: Changes are auto-saved when changing pages
+    3. **Export to Word**: Great for team collaboration and quality checking
+    4. **Keep originals**: The original images are never modified
+  </Accordion>
+</AccordionGroup>
+
+## Headless Mode (Batch Processing)
+
+Process multiple comics without the GUI:
+
+```bash
+# Process one or more directories:
+python launch.py --headless --exec_dirs "/path/to/comic1,/path/to/comic2"
+
+# Continuous mode (prompts for new directories):
+python launch.py --headless_continuous
+```
+
+<Note>
+  Configuration is loaded from `config/config.json`. Set up your preferred settings in the GUI first, then use headless mode.
+</Note>
+
+### Specify Logical DPI
+
+If text sizes render incorrectly:
+
+```bash
+python launch.py --headless --exec_dirs "/path/to/comic" --ldpi 96
+# Common values: 96 (Windows), 72 (macOS)
+```
+
+## Troubleshooting Common Issues
+
+<AccordionGroup>
+  <Accordion title="Text not detected">
+    **Possible causes**:
+    - Text is too small or stylized
+    - Wrong detection model for the language
+    - Detection threshold too high
+    
+    **Solutions**:
+    1. Lower detection threshold in settings
+    2. Try different detection models
+    3. Manually create text blocks with **W** key
+  </Accordion>
+  
+  <Accordion title="Translation is wrong or nonsensical">
+    **Solutions**:
+    1. Check OCR accuracy - click text blocks to see recognized text
+    2. Fix OCR errors manually, then re-translate
+    3. Try a different translator
+    4. Manually edit the translation
+  </Accordion>
+  
+  <Accordion title="Text formatting looks wrong">
+    **Solutions**:
+    1. Check typesetting settings - switch to "Use global setting"
+    2. Manually adjust font, size, and colors
+    3. For vertical text: May need manual layout adjustment
+  </Accordion>
+  
+  <Accordion title="Inpainting leaves artifacts">
+    **Solutions**:
+    1. Try different inpainting methods (Method 1 vs Method 2)
+    2. Draw larger rectangles around text
+    3. Use the inpainting brush for fine details
+    4. Multiple passes may help on complex backgrounds
+  </Accordion>
+  
+  <Accordion title="Application runs slowly">
+    **Check**:
+    1. Is GPU acceleration enabled? (see [Installation](/installation#gpu-acceleration-setup))
+    2. Are other GPU apps running?
+    3. Enable "Load models on demand" in settings
+  </Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+Now that you've completed your first translation, explore more advanced features:
+
+<CardGroup cols={2}>
+  <Card title="Text Detection" icon="magnifying-glass" href="/modules/text-detection">
+    Learn about text detection models and configuration
+  </Card>
+  
+  <Card title="Text Editing" icon="pen-to-square" href="/features/text-editing">
+    Master advanced text formatting and editing techniques
+  </Card>
+  
+  <Card title="Image Editing" icon="wand-magic-sparkles" href="/features/image-editing">
+    Deep dive into inpainting tools and techniques
+  </Card>
+  
+  <Card title="Configuration" icon="sliders" href="/advanced/configuration">
+    Optimize settings for your specific use case
+  </Card>
+</CardGroup>
+
+## Getting Help
+
+If you encounter issues:
+
+- **GitHub Issues**: [Report bugs or request features](https://github.com/dmMaze/BallonsTranslator/issues)
+- **Discussions**: [Ask questions and share tips](https://github.com/dmMaze/BallonsTranslator/discussions)
+- **Debug Mode**: Run with `--debug` flag for detailed error messages
+
+```bash
+python launch.py --debug
+```
+
+<Warning>
+  When reporting issues, always include:
+  - Your OS and Python version
+  - The error message from the terminal
+  - Steps to reproduce the problem
+</Warning>

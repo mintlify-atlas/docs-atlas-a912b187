@@ -1,0 +1,773 @@
+---
+title: Translators
+description: Translate extracted text using various translation services and models
+---
+
+The translator module converts source text to target language. BallonTranslator supports online services, offline models, and LLM-based translators.
+
+## Online Translation Services
+
+<Accordion title="Google Translate">
+
+### Overview
+Free Google Translate API. No API key required.
+
+<Warning>
+Google Translate has closed service in mainland China. Users in China need a VPN and must change URL to `*.com` in settings.
+</Warning>
+
+### Configuration
+
+```python
+from modules.translators import TransGoogle
+
+translator = TransGoogle(
+    lang_source='日本語',
+    lang_target='English'
+)
+
+translation = translator.translate("こんにちは")
+```
+
+### Parameters
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `delay` | float | 0.0 | Delay between requests (seconds) |
+
+### Supported Languages
+
+- Auto-detection
+- Chinese (Simplified/Traditional)
+- Japanese, Korean
+- English, French, German, Spanish, Italian
+- Portuguese, Russian, Dutch, Polish
+- Vietnamese, Thai, Arabic, Hindi
+- And many more...
+
+### Features
+
+- **Free**: No API key needed
+- **Multi-language**: Broad language support
+- **Auto-detection**: Can detect source language
+- **Fast**: Quick response times
+
+</Accordion>
+
+<Accordion title="DeepL">
+
+### Overview
+High-quality translation service. Requires API key.
+
+### Setup
+
+1. Get API key from [DeepL API](https://www.deepl.com/pro-api)
+2. Configure in settings:
+
+```python
+from modules.translators import DeeplTranslator
+
+translator = DeeplTranslator(
+    lang_source='日本語',
+    lang_target='English',
+    api_key='your-api-key-here'
+)
+```
+
+### Parameters
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `api_key` | string | - | DeepL API key (required) |
+| `delay` | float | 0.0 | Request delay |
+| `formality` | selector | default | Tone (less/more/default/prefer_more/prefer_less) |
+| `context` | editor | - | Context for translation |
+| `preserve_formatting` | selector | disabled | Keep text formatting |
+
+### Formality Support
+
+Languages supporting formality settings:
+- German, French, Italian, Spanish
+- Dutch, Polish, Portuguese, Russian, Japanese
+
+```python
+translator = DeeplTranslator(
+    lang_target='Deutsch',
+    formality='more'  # Formal tone
+)
+```
+
+### Context Feature
+
+Provide context for better translations:
+
+```python
+translator.params['context']['value'] = "This is from a fantasy manga about magic."
+translation = translator.translate("魔法")
+```
+
+### Supported Languages
+
+- Chinese (Simplified)
+- Japanese, Korean
+- English, German, French, Spanish, Italian
+- Portuguese, Brazilian Portuguese
+- Russian, Dutch, Polish
+- And more EU languages
+
+### Features
+
+- **High Quality**: Best-in-class translation
+- **Formality Control**: Adjust tone/politeness
+- **Context-Aware**: Provide context for accuracy
+- **Formatting**: Preserve text formatting
+
+</Accordion>
+
+<Accordion title="DeepLX (Free DeepL Alternative)">
+
+### Overview
+Free DeepL alternative using reverse-engineered API.
+
+### Setup Options
+
+#### Self-hosted DeepLX
+
+1. Deploy [DeepLX](https://github.com/OwO-Network/DeepLX)
+2. Configure endpoint:
+
+```python
+translator = DeepLXTranslator(
+    endpoint='http://localhost:1188/translate'
+)
+```
+
+#### Vercel Deployment
+
+Deploy to Vercel: [deeplx-vercel](https://github.com/bropines/Deeplx-vercel)
+
+### Features
+
+- **Free**: No API key required
+- **Self-hosted**: Full control
+- **DeepL Quality**: Same translation engine
+
+<Warning>
+Reverse-engineered API. May break with DeepL updates.
+</Warning>
+
+</Accordion>
+
+<Accordion title="Caiyun (彩云小译)">
+
+### Overview
+Chinese translation service. Good for Chinese ↔ Japanese/English.
+
+### Setup
+
+1. Get token from [Caiyun Dashboard](https://dashboard.caiyunapp.com/)
+2. Configure:
+
+```python
+translator = CaiyunTranslator(
+    lang_source='日本語',
+    lang_target='简体中文',
+    api_key='your-token'
+)
+```
+
+### Supported Languages
+
+- Chinese (Simplified)
+- Japanese
+- English
+
+### Features
+
+- **Chinese-Optimized**: Excellent for Chinese translation
+- **Affordable**: Competitive pricing
+
+</Accordion>
+
+<Accordion title="Papago">
+
+### Overview
+Naver's translation service. Excellent for Korean.
+
+### Configuration
+
+```python
+translator = PapagoTranslator(
+    lang_source='日本語',
+    lang_target='한국어'
+)
+```
+
+### Supported Languages
+
+- Korean, Japanese, Chinese
+- English, Spanish, French
+- Thai, Vietnamese, Indonesian
+
+### Features
+
+- **Korean-Optimized**: Best for Korean translation
+- **Asian Languages**: Good for Asian language pairs
+
+</Accordion>
+
+<Accordion title="Baidu Translate">
+
+### Overview
+Baidu's translation service.
+
+### Configuration
+
+```python
+translator = BaiduTranslator(
+    api_key='your-api-key',
+    secret_key='your-secret-key'
+)
+```
+
+### Features
+
+- **Chinese Service**: Based in China
+- **Multi-language**: Broad support
+
+</Accordion>
+
+<Accordion title="Yandex Translate">
+
+### Overview
+Russian translation service.
+
+### Configuration
+
+```python
+translator = YandexTranslator(
+    api_key='your-api-key'
+)
+```
+
+### Features
+
+- **Russian-Optimized**: Excellent for Russian
+- **Multi-language**: European language focus
+
+</Accordion>
+
+## Offline Translation Models
+
+<Accordion title="Sugoi Translator (Japanese → English)">
+
+### Overview
+Offline Japanese to English translation model by [mingshiba](https://www.patreon.com/mingshiba).
+
+<Warning>
+Only supports Japanese → English translation.
+</Warning>
+
+### Setup
+
+1. Download offline model from [Google Drive](https://drive.google.com/drive/folders/1KnDlfUM9zbnYFTo6iCbnBaBKabXfnVJm)
+2. Extract `sugoi_translator` folder
+3. Move to `BallonsTranslator/ballontranslator/data/models/`
+
+### Configuration
+
+```python
+from modules.translators import SugoiTranslator
+
+translator = SugoiTranslator(
+    lang_source='日本語',
+    lang_target='English',
+    device='cuda'
+)
+```
+
+### Parameters
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `device` | selector | auto | Processing device (cuda/cpu) |
+
+### Model Files
+
+- `data/models/sugoi_translator/`
+- `data/models/sugoi_translator/spm.ja.nopretok.model` (tokenizer)
+
+### Features
+
+- **Offline**: No internet required
+- **Free**: No API costs
+- **Privacy**: All processing local
+- **Japanese Focus**: Optimized for manga/anime
+
+### Limitations
+
+- Japanese → English only
+- Requires significant disk space
+- GPU recommended for speed
+
+</Accordion>
+
+<Accordion title="Sakura-13B-Galgame (Japanese → Chinese)">
+
+### Overview
+[Sakura-13B-Galgame](https://github.com/SakuraLLM/Sakura-13B-Galgame) - LLM optimized for Japanese visual novel translation.
+
+### Setup
+
+Download model from HuggingFace and configure path.
+
+### Configuration
+
+```python
+from modules.translators import SakuraTranslator
+
+translator = SakuraTranslator(
+    lang_source='日本語',
+    lang_target='简体中文',
+    model_path='path/to/sakura-13b',
+    low_vram_mode=True  # For GPUs with < 24GB VRAM
+)
+```
+
+### Parameters
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `model_path` | string | - | Path to Sakura model |
+| `low_vram_mode` | checkbox | True | Enable for < 24GB VRAM |
+| `device` | selector | auto | Processing device |
+| `dict_path` | string | - | Optional dictionary path |
+| `version` | selector | 0.9 | Model version (0.9/1.0) |
+| `temperature` | float | 0.1 | Sampling temperature |
+| `top_p` | float | 0.3 | Nucleus sampling |
+| `max_tokens` | int | 512 | Max output length |
+
+### Dictionary Support
+
+Sakura supports custom dictionaries:
+
+```python
+# Load custom terminology
+translator.params['dict_path'] = 'path/to/galtransl_dict.txt'
+```
+
+Dictionary formats:
+- **Galtransl**: Standard format
+- **Sakura**: Native format
+- **JSON**: Custom JSON format
+
+### Features
+
+- **Offline**: Local LLM
+- **Context-Aware**: Uses conversation context
+- **Dictionary Support**: Custom terminology
+- **VN-Optimized**: Trained on visual novels
+- **VRAM Efficient**: Low VRAM mode available
+
+### System Requirements
+
+- **Minimum**: 16GB RAM, 8GB VRAM (int4)
+- **Recommended**: 32GB RAM, 24GB VRAM (fp16)
+- **Storage**: ~26GB for model files
+
+</Accordion>
+
+<Accordion title="M2M100 (Multi-language)">
+
+### Overview
+Facebook's multilingual translation model.
+
+### Setup
+
+1. Download [m2m100-1.2B-ctranslate2](https://huggingface.co/facebook/m2m100_1.2B)
+2. Move to `data/models/m2m100-1.2B-ctranslate2/`
+
+### Configuration
+
+```python
+translator = M2M100Translator(
+    lang_source='ja',
+    lang_target='en',
+    device='cuda'
+)
+```
+
+### Features
+
+- **100+ Languages**: Massive language support
+- **Offline**: No internet needed
+- **Single Model**: One model for all pairs
+
+See [discussion #515](https://github.com/dmMaze/BallonsTranslator/discussions/515) for more offline models.
+
+</Accordion>
+
+## LLM-based Translators
+
+<Accordion title="ChatGPT / GPT-4">
+
+### Overview
+OpenAI's GPT models for high-quality translation.
+
+### Configuration
+
+```python
+from modules.translators import GPTTranslator
+
+translator = GPTTranslator(
+    lang_source='日本語',
+    lang_target='English',
+    api_key='your-openai-api-key',
+    model='gpt-4o'
+)
+```
+
+### Parameters
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `api key` | string | - | OpenAI API key |
+| `model` | selector | gpt-4o | Model (gpt-4o/gpt-4-turbo/gpt-3.5-turbo) |
+| `override model` | string | - | Custom model name |
+| `prompt template` | editor | - | Custom prompt |
+| `chat system template` | editor | - | System message |
+| `chat sample` | editor | - | Few-shot examples |
+| `max tokens` | int | 4096 | Max response length |
+| `temperature` | float | 0.5 | Sampling temperature |
+| `top p` | float | 1.0 | Nucleus sampling |
+| `delay` | float | 0.3 | Request delay |
+| `max requests per minute` | int | 20 | Rate limiting |
+| `retry attempts` | int | 5 | Retry on failure |
+| `3rd party api url` | string | - | Custom API endpoint |
+
+### Customizing Prompts
+
+```python
+prompt = '''
+You are translating a manga. 
+Translate the following from {from_lang} to {to_lang}.
+Keep the tone casual and natural.
+'''
+
+translator.params['prompt template']['value'] = prompt
+```
+
+### Few-shot Learning
+
+Provide examples for better translation:
+
+```python
+samples = '''
+日本語-English:
+    source:
+        - おはよう
+        - 行ってきます  
+    target:
+        - Good morning
+        - I'm heading out
+'''
+
+translator.params['chat sample']['value'] = samples
+```
+
+### Features
+
+- **High Quality**: Best-in-class translation
+- **Context-Aware**: Understands manga context
+- **Customizable**: Full prompt control
+- **Multi-language**: Supports all major languages
+
+### Cost Considerations
+
+- GPT-4o: ~$5/1M input tokens
+- GPT-4-turbo: ~$10/1M input tokens  
+- GPT-3.5-turbo: ~$0.50/1M input tokens
+
+</Accordion>
+
+<Accordion title="ChatGPT Experimental (Long Text)">
+
+### Overview
+Enhanced ChatGPT translator for long text with "jailbreak" prompt.
+
+### Configuration
+
+```python
+translator = GPTTranslatorExp(
+    api_key='your-key',
+    model='gpt-4o'
+)
+```
+
+### Differences from Standard ChatGPT
+
+- **Higher Token Usage**: More detailed prompts
+- **Better Stability**: Improved sentence splitting
+- **Long Text**: Handles longer passages
+- **Jailbreak Prompt**: Enhanced translation quality
+
+### When to Use
+
+- Long text passages
+- Need maximum quality
+- Token cost is not a concern
+
+</Accordion>
+
+<Accordion title="OpenAI-Compatible APIs">
+
+### Overview
+Use any OpenAI-compatible API (local models, third-party services).
+
+### Supported Services
+
+- **OpenRouter**: Access multiple models
+- **Together AI**: Fast inference
+- **Groq**: Ultra-fast LLM inference
+- **LocalAI**: Run models locally
+- **Ollama**: Local model serving
+- **LM Studio**: Local LLM GUI
+
+### Configuration
+
+```python
+# Using OpenRouter
+translator = GPTTranslator(
+    api_key='your-openrouter-key',
+    model='anthropic/claude-3-opus',
+    params={
+        '3rd party api url': 'https://openrouter.ai/api/v1'
+    }
+)
+
+# Using local Ollama
+translator = GPTTranslator(
+    api_key='dummy',  # Not used
+    model='llama3',
+    params={
+        '3rd party api url': 'http://localhost:11434/v1'
+    }
+)
+```
+
+### Features
+
+- **Flexible**: Use any OpenAI-compatible API
+- **Local Options**: Run models locally
+- **Cost Control**: Choose cheaper alternatives
+- **Privacy**: Keep data local
+
+</Accordion>
+
+<Accordion title="LLM API (Generic)">
+
+### Overview
+Generic LLM API translator for various services.
+
+### Configuration
+
+```python
+translator = LLMAPITranslator(
+    api_key='your-key',
+    api_url='https://api.service.com/v1/chat/completions',
+    model='model-name'
+)
+```
+
+### Features
+
+- **Generic**: Works with most LLM APIs
+- **Customizable**: Full control over requests
+
+</Accordion>
+
+## Utility Translators
+
+<Accordion title="None (Keep Existing)">
+
+### Overview
+Skip translation and keep existing translation field.
+
+```python
+translator = TransNone(
+    lang_source='日本語',
+    lang_target='English'
+)
+```
+
+### Use Cases
+
+- Re-rendering without re-translating
+- Testing with pre-translated text
+- Manual translation workflow
+
+</Accordion>
+
+<Accordion title="Copy Source">
+
+### Overview
+Copy source text to translation field.
+
+```python
+translator = TransSource(
+    lang_source='日本語',
+    lang_target='日本語'
+)
+```
+
+### Use Cases
+
+- Testing detection/inpainting only
+- Creating bilingual output
+- Debugging workflows
+
+</Accordion>
+
+## Usage Examples
+
+### Basic Translation
+
+```python
+from modules.translators import TRANSLATORS
+
+# Get translator
+trans_class = TRANSLATORS.module_dict['google']
+translator = trans_class(
+    lang_source='日本語',
+    lang_target='English'
+)
+
+# Translate text
+text = "こんにちは、世界！"
+translation = translator.translate(text)
+print(translation)  # "Hello, world!"
+```
+
+### Translate Text Blocks
+
+```python
+# After detection and OCR
+for blk in text_blocks:
+    print(f"Original: {blk.text}")
+
+translator.translate_textblk_lst(text_blocks)
+
+for blk in text_blocks:
+    print(f"Translated: {blk.translation}")
+```
+
+### Batch Translation
+
+```python
+# Translate multiple texts
+texts = ["こんにちは", "ありがとう", "さようなら"]
+translations = translator.translate(texts)
+
+for src, tgt in zip(texts, translations):
+    print(f"{src} -> {tgt}")
+```
+
+## Choosing a Translator
+
+| Use Case | Recommended | Notes |
+|----------|-------------|-------|
+| Best quality | GPT-4 or DeepL | Highest accuracy |
+| Free online | Google Translate | No API key needed |
+| Offline | Sugoi or M2M100 | No internet required |
+| Japanese → English | Sugoi or GPT-4 | Excellent for manga |
+| Japanese → Chinese | Sakura-13B | VN-optimized |
+| Multi-language | Google or M2M100 | Broad support |
+| Privacy-focused | Offline models | Data stays local |
+| Budget-friendly | Google or DeepLX | Free options |
+
+## Advanced Configuration
+
+### Rate Limiting
+
+```python
+translator.params['delay'] = 0.5  # Wait 0.5s between requests
+translator.params['max requests per minute'] = 20
+```
+
+### Custom Text Processing
+
+```python
+def preprocess_hook(translations, textblocks, translator, source_text):
+    # Modify text before translation
+    for i, text in enumerate(source_text):
+        source_text[i] = text.upper()
+
+translator._preprocess_hooks['custom'] = preprocess_hook
+```
+
+### Post-processing
+
+```python
+def postprocess_hook(translations, textblocks, translator):
+    # Modify translations after translation
+    for i, text in enumerate(translations):
+        translations[i] = text.replace('...', '…')
+
+translator._postprocess_hooks['custom'] = postprocess_hook
+```
+
+## Adding Custom Translators
+
+See [加别的翻译器.md](https://github.com/dmMaze/BallonsTranslator/blob/master/doc/加别的翻译器.md) for guide.
+
+```python
+from modules.translators import BaseTranslator, register_translator
+
+@register_translator('MyTranslator')
+class MyTranslator(BaseTranslator):
+    
+    params = {
+        'api_key': '',
+        'delay': 0.0
+    }
+    
+    def _setup_translator(self):
+        self.lang_map['日本語'] = 'ja'
+        self.lang_map['English'] = 'en'
+    
+    def _translate(self, src_list: List[str]) -> List[str]:
+        # Your translation logic
+        return [my_translate_func(text) for text in src_list]
+```
+
+## Troubleshooting
+
+### API Key Errors
+
+- Verify API key is correct
+- Check API key has credits/quota
+- Ensure API key has proper permissions
+
+### Rate Limiting
+
+```python
+# Increase delay
+translator.params['delay'] = 1.0
+
+# Reduce request rate
+translator.params['max requests per minute'] = 10
+```
+
+### Poor Translation Quality
+
+1. **Try better model**: Use GPT-4 or DeepL
+2. **Provide context**: Use context parameter
+3. **Add examples**: Use few-shot learning
+4. **Customize prompt**: Adjust instructions
+
+### Connection Errors
+
+- Check internet connection
+- Verify API endpoint URL
+- Try different region/VPN (for blocked services)
+- Use offline model as fallback

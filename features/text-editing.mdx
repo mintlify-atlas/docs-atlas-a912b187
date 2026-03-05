@@ -1,0 +1,397 @@
+---
+title: 'Text Editing'
+description: 'Rich text editor with formatting, search/replace, and Word document import/export'
+---
+
+## Overview
+
+BallonTranslator provides a comprehensive text editing system with WYSIWYG rich text formatting, search/replace functionality, and document import/export capabilities.
+
+Switch to **Text Edit Mode** by pressing **T** or clicking the text edit button in the bottom toolbar.
+
+## Text Editing Interface
+
+![Text Editing Demo](https://raw.githubusercontent.com/dmMaze/BallonsTranslator/dev/doc/src/textedit.gif)
+
+The text editing panel on the right side displays:
+- **Source Text Editor**: Original detected/OCR'd text (top)
+- **Translation Editor**: Translated text (bottom)
+- **Font Formatting Panel**: Rich text formatting controls
+
+## Creating Text Blocks
+
+Add new text blocks manually using the text block creation tool:
+
+<Steps>
+  <Step title="Activate Text Block Mode">
+    Press **W** or click the text block button in the bottom toolbar.
+  </Step>
+
+  <Step title="Draw Text Block">
+    **Right-click and drag** on the canvas to create a rectangular text block.
+  </Step>
+
+  <Step title="Edit Text">
+    The new text block appears in the right panel. Type or paste your text.
+  </Step>
+</Steps>
+
+<Tip>
+Text blocks can be moved by dragging, resized using the corner handles, and rotated using the rotation handle.
+</Tip>
+
+## Text Formatting
+
+### Basic Formatting
+
+Apply common text styles using keyboard shortcuts or the formatting toolbar:
+
+| Format | Shortcut | Description |
+|--------|----------|-------------|
+| Bold | `Ctrl+B` | Make text bold |
+| Italic | `Ctrl+I` | Italicize text |
+| Underline | `Ctrl+U` | Underline text |
+
+### Font Properties
+
+The formatting panel provides extensive control over text appearance:
+
+**Font Family**
+- Choose from system fonts or custom-loaded fonts
+- Filter to show only custom fonts (configurable)
+
+**Font Size**
+- Adjust text size in points
+- Auto-sizing attempts to fit text within balloon
+
+**Colors**
+- **Text Color**: Main text fill color
+- **Stroke Color**: Text outline/stroke color
+- **Stroke Width**: Thickness of text outline
+
+**Effects**
+- **Opacity**: Text transparency (0-100%)
+- **Shadow**: Add drop shadow to text
+  - Shadow offset X/Y
+  - Shadow blur radius
+  - Shadow color
+
+### Alignment and Orientation
+
+**Alignment**
+- Left align
+- Center align  
+- Right align
+
+**Writing Direction**
+- Horizontal
+- Vertical
+
+**Line Spacing**
+- Adjust spacing between lines
+- Important for fitting text in balloons
+
+## Advanced Formatting Features
+
+### Font Style Presets
+
+Save and reuse text formatting:
+
+<Steps>
+  <Step title="Create Style">
+    Format text with your desired properties (font, color, size, etc.).
+  </Step>
+
+  <Step title="Save as Preset">
+    Click the **Save Style** button and name your preset.
+  </Step>
+
+  <Step title="Apply Preset">
+    Select text blocks and choose a preset from the style dropdown to apply all formatting at once.
+  </Step>
+</Steps>
+
+<Info>
+Font style presets can be imported/exported as JSON files, allowing you to share formatting across projects.
+</Info>
+
+### Batch Formatting
+
+Apply formatting to multiple text blocks simultaneously:
+
+![Batch Formatting](https://raw.githubusercontent.com/dmMaze/BallonsTranslator/dev/doc/src/multisel_autolayout.gif)
+
+<Steps>
+  <Step title="Select Multiple Blocks">
+    - **Ctrl+A**: Select all text blocks on current page
+    - **Ctrl+Click**: Add/remove individual blocks from selection
+    - **Shift+Click**: Select a range of blocks
+  </Step>
+
+  <Step title="Apply Formatting">
+    Changes made in the formatting panel apply to all selected blocks.
+  </Step>
+
+  <Step title="Auto Layout">
+    Right-click and select **Auto layout** to automatically adjust text positioning and sizing for selected blocks.
+  </Step>
+</Steps>
+
+## Search and Replace
+
+### Page Search
+
+Search and replace text on the current page:
+
+<Steps>
+  <Step title="Open Search">
+    Press **Ctrl+F** to open the page search widget.
+  </Step>
+
+  <Step title="Enter Search Term">
+    Type your search term. Matches highlight automatically.
+  </Step>
+
+  <Step title="Configure Options">
+    - **Whole Word**: Match complete words only
+    - **Case Sensitive**: Respect letter case
+    - **Regex**: Use regular expressions
+    - **Search Range**: Source text, translated text, or both
+  </Step>
+
+  <Step title="Replace">
+    Enter replacement text and click:
+    - **Replace One**: Replace current match
+    - **Replace All**: Replace all matches on page
+  </Step>
+</Steps>
+
+### Global Search
+
+Search across all pages in the project:
+
+<Steps>
+  <Step title="Open Global Search">
+    Press **Ctrl+G** or click the global search icon in the left sidebar.
+  </Step>
+
+  <Step title="Search All Pages">
+    Enter search term. Results display with page names and line numbers.
+  </Step>
+
+  <Step title="Navigate Results">
+    Click any result to jump to that page and text block.
+  </Step>
+
+  <Step title="Global Replace">
+    Use **Replace All** to replace text across all pages in the project.
+  </Step>
+</Steps>
+
+<Warning>
+Global replace operations cannot be undone across multiple pages. Always save before performing large-scale replacements.
+</Warning>
+
+## OCR Selected Text
+
+Re-run OCR on specific text blocks:
+
+![OCR Selected Text](https://raw.githubusercontent.com/dmMaze/BallonsTranslator/dev/doc/src/ocrselected.gif)
+
+<Steps>
+  <Step title="Select Text Blocks">
+    Click or Ctrl+click to select one or more text blocks.
+  </Step>
+
+  <Step title="Right-Click Menu">
+    Right-click and choose:
+    - **OCR**: Run OCR only
+    - **OCR and translate**: Run OCR + translation
+    - **OCR, translate and inpaint**: Full pipeline for selected blocks
+  </Step>
+</Steps>
+
+## Document Import/Export
+
+### Export to Word Document
+
+Export translated text to Microsoft Word format:
+
+<Steps>
+  <Step title="Open Export Menu">
+    **File → Export → Export as Doc**
+  </Step>
+
+  <Step title="Choose Options">
+    Select what to export:
+    - Source text only
+    - Translated text only  
+    - Both source and translation
+  </Step>
+
+  <Step title="Save Document">
+    Choose save location. Text from all pages exports to a single .docx file.
+  </Step>
+</Steps>
+
+### Import from Word Document
+
+Import translated text from Word documents:
+
+<Steps>
+  <Step title="Open Import Menu">
+    **File → Import → Import from Doc**
+  </Step>
+
+  <Step title="Select Document">
+    Choose the .docx file containing translations.
+  </Step>
+
+  <Step title="Map Content">
+    The import dialog helps map document content to text blocks.
+  </Step>
+</Steps>
+
+<Note>
+Text structure (page order, block order) must match the exported document for successful import.
+</Note>
+
+### Export as Text/Markdown
+
+Export plain text or markdown:
+
+- **File → Export → Export Source Text (.txt/.md)**
+- **File → Export → Export Translation (.txt/.md)**
+
+## Text Editor Features
+
+### Source Text Editor
+
+- View and edit OCR-detected text
+- Corrections sync to the text block on canvas
+- Undo/redo supported
+
+### Translation Editor
+
+- Edit machine-translated text
+- Manual translation input
+- Real-time preview on canvas
+- Rich text formatting applies to canvas rendering
+
+### Selection Menu
+
+When you select text in the editor:
+
+- **Search on Internet**: Search selected text using configured search engine
+- **Look up in SalaDict**: Integration with SalaDict browser extension for dictionary lookups
+
+<Accordion title="Configuring SalaDict">
+To enable SalaDict integration:
+
+1. Install the SalaDict browser extension
+2. Open **Settings → Editor → SalaDict Shortcut**
+3. Set your SalaDict activation shortcut (default: Alt+W)
+4. Select text in BallonTranslator to trigger dictionary lookup
+
+See the [SalaDict setup guide](https://github.com/dmMaze/BallonsTranslator/blob/dev/doc/saladict_chs.md) for detailed instructions.
+</Accordion>
+
+## Text Block Operations
+
+### Context Menu
+
+Right-click on a text block for quick actions:
+
+- **Copy** (`Ctrl+C`): Copy text block
+- **Paste** (`Ctrl+V`): Paste text block  
+- **Delete** (`Ctrl+D`): Delete text block
+- **Copy source text** (`Ctrl+Shift+C`): Copy only source text
+- **Paste source text** (`Ctrl+Shift+V`): Paste source text
+- **Delete and Recover** (`Ctrl+Shift+D`): Delete and restore removed text from original image
+- **Apply font formatting**: Apply current format panel settings
+- **Auto layout**: Automatically adjust position and size
+- **Reset Angle**: Reset rotation to 0°
+- **Squeeze**: Compress text to fit balloon
+- **Translate**: Run translation on selected blocks
+- **Inpaint**: Run inpainting on selected blocks
+
+### Moving and Resizing
+
+**Move Text Blocks**
+- Click and drag to move
+- Arrow keys for precise positioning
+
+**Resize Text Blocks**
+- Drag corner handles to resize
+- Shift+drag to maintain aspect ratio
+
+**Rotate Text Blocks**
+- Drag the rotation handle
+- Or right-click → Reset Angle to reset
+
+## Navigation and View Controls
+
+### Switch Between Text Blocks
+
+- **Alt+Arrow Keys** or **Alt+WASD**: Navigate between text blocks
+- **PageUp/PageDown**: While editing a text block, switch to previous/next block
+
+### Fold/Unfold Editors
+
+Collapse editors to see more text blocks:
+
+- Click the **Fold** button in the format panel
+- Editors change to single-line mode
+
+### Show/Hide Editors
+
+Toggle visibility of source and translation editors:
+
+- **Source Text Toggle**: Show/hide source editor
+- **Translation Toggle**: Show/hide translation editor
+
+<Tip>
+Hiding unused editors provides more space for the formatting panel and canvas.
+</Tip>
+
+## Keyboard Substitution
+
+Automate text replacement during OCR and translation:
+
+<Steps>
+  <Step title="Access Substitution Settings">
+    From the **Run** menu or toolbar:
+    - **OCR Keyword Substitution**: Replace text after OCR
+    - **Pre-MT Keyword Substitution**: Replace before translation  
+    - **MT Keyword Substitution**: Replace after translation
+  </Step>
+
+  <Step title="Add Rules">
+    Define find/replace pairs:
+    - Source term → Replacement term
+    - Supports regular expressions
+  </Step>
+
+  <Step title="Save and Apply">
+    Rules apply automatically during the selected stage of processing.
+  </Step>
+</Steps>
+
+<Info>
+Keyword substitution is useful for:
+- Fixing common OCR errors
+- Standardizing terminology
+- Handling character names consistently
+</Info>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Keyboard Shortcuts" icon="keyboard" href="/features/keyboard-shortcuts">
+    View the complete list of keyboard shortcuts
+  </Card>
+  
+  <Card title="Automated Translation" icon="wand-magic-sparkles" href="/features/automated-translation">
+    Learn about the automated translation pipeline
+  </Card>
+</CardGroup>

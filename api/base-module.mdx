@@ -1,0 +1,486 @@
+---
+title: 'Base Module System'
+description: 'Core module registry and base classes for BallonTranslator'
+---
+
+## Overview
+
+The base module system provides the foundation for all modules in BallonTranslator, including text detectors, OCR engines, inpainters, and translators. It handles module registration, parameter management, model loading, and device management.
+
+## Module Registry
+
+BallonTranslator uses a registry pattern to manage different module types. Each module type has its own registry:
+
+```python
+from modules.base import init_module_registries
+
+# Initialize all module registries
+init_module_registries()
+
+# Initialize specific module types
+from modules.base import (
+    init_textdetector_registries,
+    init_ocr_registries,
+    init_inpainter_registries,
+    init_translator_registries
+)
+```
+
+### Module Scripts Configuration
+
+Module discovery is configured through the `MODULE_SCRIPTS` dictionary:
+
+```python
+MODULE_SCRIPTS = {
+    'translator': {'module_dir': 'modules/translators', 'module_pattern': r'trans_(.*?).py'},
+    'textdetector': {'module_dir': 'modules/textdetector', 'module_pattern': r'detector_(.*?).py'},
+    'inpainter': {'module_dir': 'modules/inpaint', 'module_pattern': r'inpaint_(.*?).py'},
+    'ocr': {'module_dir': 'modules/ocr', 'module_pattern': r'ocr_(.*?).py'},
+}
+```
+
+## BaseModule Class
+
+All modules inherit from the `BaseModule` class, which provides common functionality.
+
+### Class Definition
+
+```python
+from modules.base import BaseModule
+
+class MyModule(BaseModule):
+    params = {
+        'device': DEVICE_SELECTOR(),
+        'my_param': {
+            'type': 'selector',
+            'options': [1, 2, 3],
+            'value': 1
+        }
+    }
+    
+    _load_model_keys = {'model'}  # Model attributes to track
+    
+    def __init__(self, **params):
+        super().__init__(**params)
+        self.model = None
+    
+    def _load_model(self):
+        # Load your model here
+        pass
+```
+
+### Class Attributes
+
+<ParamField path="params" type="Dict">
+  Module parameters configuration. Each parameter can be a simple value or a dictionary with metadata:
+  
+  ```python
+  params = {
+      'simple_param': 1.0,
+      'complex_param': {
+          'type': 'selector',  # UI widget type
+          'options': [1, 2, 3],
+          'value': 1,
+          'data_type': int,
+          'description': 'Parameter description'
+      }
+  }
+  ```
+</ParamField>
+
+<ParamField path="_load_model_keys" type="set">
+  Set of attribute names that hold loaded models. Used for automatic model lifecycle management.
+</ParamField>
+
+<ParamField path="_preprocess_hooks" type="OrderedDict">
+  Preprocessing hooks that run before module execution. Shared across all instances of the class.
+</ParamField>
+
+<ParamField path="_postprocess_hooks" type="OrderedDict">
+  Postprocessing hooks that run after module execution. Shared across all instances of the class.
+</ParamField>
+
+<ParamField path="download_file_list" type="List[Dict]">
+  List of files to download for the module. Each entry specifies:
+  
+  ```python
+  download_file_list = [{
+      'url': 'https://example.com/model.ckpt',
+      'sha256_pre_calculated': 'abc123...',
+      'files': 'data/models/model.ckpt',
+      'save_dir': 'data/models',
+  }]
+  ```
+</ParamField>
+
+### Methods
+
+#### Parameter Management
+
+<ParamField path="get_param_value" type="method">
+  Get the current value of a parameter.
+  
+  **Parameters:**
+  - `param_key` (str): Parameter name
+  
+  **Returns:** Parameter value
+  
+  ```python
+  device = self.get_param_value('device')
+  ```
+</ParamField>
+
+<ParamField path="set_param_value" type="method">
+  Set a parameter value with optional type conversion.
+  
+  **Parameters:**
+  - `param_key` (str): Parameter name
+  - `param_value`: New value
+  - `convert_dtype` (bool): Whether to convert to expected type (default: True)
+  
+  ```python
+  self.set_param_value('device', 'cuda')
+  ```
+</ParamField>
+
+<ParamField path="updateParam" type="method">
+  Update a parameter value. Override this to react to parameter changes.
+  
+  **Parameters:**
+  - `param_key` (str): Parameter name
+  - `param_content`: New value
+  
+  ```python
+  def updateParam(self, param_key: str, param_content):
+      super().updateParam(param_key, param_content)
+      if param_key == 'device':
+          self.model.to(self.get_param_value('device'))
+  ```
+</ParamField>
+
+#### Model Lifecycle
+
+<ParamField path="load_model" type="method">
+  Load the module's model. Acquires a loading lock to prevent concurrent loads.
+  
+  ```python
+  self.load_model()
+  ```
+</ParamField>
+
+<ParamField path="_load_model" type="method">
+  Internal method to load the model. Override this in your module.
+  
+  ```python
+  def _load_model(self):
+      self.model = load_my_model()
+  ```
+</ParamField>
+
+<ParamField path="unload_model" type="method">
+  Unload the module's model to free memory.
+  
+  **Parameters:**
+  - `empty_cache` (bool): Whether to empty GPU cache after unloading
+  
+  **Returns:** bool - Whether any model was deleted
+  
+  ```python
+  self.unload_model(empty_cache=True)
+  ```
+</ParamField>
+
+<ParamField path="all_model_loaded" type="method">
+  Check if all required models are loaded.
+  
+  **Returns:** bool
+  
+  ```python
+  if not self.all_model_loaded():
+      self.load_model()
+  ```
+</ParamField>
+
+#### Hook Management
+
+<ParamField path="register_preprocess_hooks" type="classmethod">
+  Register preprocessing hooks (shared across all instances).
+  
+  **Parameters:**
+  - `callbacks` (Union[List, Callable, Dict]): Hook functions
+  
+  ```python
+  def my_hook(**kwargs):
+      print("Preprocessing...")
+  
+  MyModule.register_preprocess_hooks(my_hook)
+  ```
+</ParamField>
+
+<ParamField path="register_postprocess_hooks" type="classmethod">
+  Register postprocessing hooks (shared across all instances).
+  
+  **Parameters:**
+  - `callbacks` (Union[List, Callable, Dict]): Hook functions
+  
+  ```python
+  MyModule.register_postprocess_hooks(my_hook)
+  ```
+</ParamField>
+
+### Properties
+
+<ResponseField name="low_vram_mode" type="bool">
+  Whether low VRAM mode is enabled (from params).
+</ResponseField>
+
+<ResponseField name="debug_mode" type="bool">
+  Whether debug mode is enabled (from shared config).
+</ResponseField>
+
+#### Device Detection
+
+<ParamField path="is_cpu_intensive" type="method">
+  Check if module runs on CPU.
+  
+  **Returns:** bool
+</ParamField>
+
+<ParamField path="is_gpu_intensive" type="method">
+  Check if module runs on GPU (cuda/mps/xpu/privateuseone).
+  
+  **Returns:** bool
+</ParamField>
+
+<ParamField path="is_computational_intensive" type="method">
+  Check if module has device parameter (implies computational load).
+  
+  **Returns:** bool
+</ParamField>
+
+## Device Management
+
+### Available Devices
+
+```python
+from modules.base import DEFAULT_DEVICE, AVAILABLE_DEVICES, DEVICE_SELECTOR
+
+print(f"Default device: {DEFAULT_DEVICE}")  # e.g., 'cuda'
+print(f"Available: {AVAILABLE_DEVICES}")     # e.g., ['cpu', 'cuda']
+
+# Use in module params
+params = {
+    'device': DEVICE_SELECTOR()  # Creates device selector with available devices
+}
+```
+
+### Device Constants
+
+<ResponseField name="DEFAULT_DEVICE" type="str">
+  Auto-detected default device (cuda, mps, xpu, or cpu).
+</ResponseField>
+
+<ResponseField name="AVAILABLE_DEVICES" type="List[str]">
+  List of all available devices on the system.
+</ResponseField>
+
+<ResponseField name="BF16_SUPPORTED" type="bool">
+  Whether bfloat16 is supported on the default device.
+</ResponseField>
+
+<ResponseField name="GPUINTENSIVE_SET" type="set">
+  Set of GPU device types: {'cuda', 'mps', 'xpu', 'privateuseone'}.
+</ResponseField>
+
+### Utility Functions
+
+<ParamField path="soft_empty_cache" type="function">
+  Empty GPU cache and run garbage collection.
+  
+  ```python
+  from modules.base import soft_empty_cache
+  
+  soft_empty_cache()  # Frees GPU memory
+  ```
+</ParamField>
+
+<ParamField path="is_nvidia" type="function">
+  Check if running on NVIDIA CUDA.
+  
+  **Returns:** bool
+</ParamField>
+
+<ParamField path="is_intel" type="function">
+  Check if running on Intel XPU.
+  
+  **Returns:** bool
+</ParamField>
+
+## Torch Utilities
+
+### Data Type Mapping
+
+```python
+from modules.base import TORCH_DTYPE_MAP
+
+# Convert string to torch dtype
+precision = TORCH_DTYPE_MAP['fp16']  # torch.float16
+
+# Available mappings:
+# 'fp32' -> torch.float32
+# 'fp16' -> torch.float16
+# 'bf16' -> torch.bfloat16
+```
+
+## Parameter Utilities
+
+### Helper Functions
+
+<ParamField path="standardize_module_params" type="function">
+  Convert simple params to standardized dict format.
+  
+  ```python
+  from modules.base import standardize_module_params
+  
+  params = {'device': 'cuda', 'size': 1024}
+  standardize_module_params(params)
+  # Now: {'device': {'value': 'cuda', 'data_type': str}, ...}
+  ```
+</ParamField>
+
+<ParamField path="patch_module_params" type="function">
+  Merge saved config params with module default params.
+  
+  **Parameters:**
+  - `cfg_param` (dict): Config parameters
+  - `module_params` (dict): Module default parameters
+  - `module_name` (str): Module name for logging
+  
+  **Returns:** Patched parameters
+</ParamField>
+
+<ParamField path="merge_config_module_params" type="function">
+  Merge config with multiple modules' parameters.
+  
+  **Parameters:**
+  - `config_params` (Dict): Configuration
+  - `module_keys` (List): Module names
+  - `get_module` (Callable): Function to get module by key
+  
+  **Returns:** Merged config
+</ParamField>
+
+## Example: Custom Module
+
+```python
+from modules.base import BaseModule, DEVICE_SELECTOR, DEFAULT_DEVICE
+import torch
+
+class MyCustomModule(BaseModule):
+    """Example custom module."""
+    
+    params = {
+        'device': DEVICE_SELECTOR(),
+        'threshold': {
+            'type': 'selector',
+            'options': [0.5, 0.7, 0.9],
+            'value': 0.7
+        },
+        'description': 'My custom module'
+    }
+    
+    _load_model_keys = {'model', 'processor'}
+    
+    def __init__(self, **params):
+        super().__init__(**params)
+        self.device = self.get_param_value('device')
+        self.threshold = self.get_param_value('threshold')
+        self.model = None
+        self.processor = None
+    
+    def _load_model(self):
+        """Load the model."""
+        self.model = torch.nn.Linear(10, 10).to(self.device)
+        self.processor = lambda x: x
+        self.logger.info(f"Model loaded on {self.device}")
+    
+    def process(self, data):
+        """Process data."""
+        if not self.all_model_loaded():
+            self.load_model()
+        
+        # Your processing logic
+        return self.model(data)
+    
+    def updateParam(self, param_key: str, param_content):
+        """React to parameter changes."""
+        super().updateParam(param_key, param_content)
+        
+        if param_key == 'device':
+            new_device = self.get_param_value('device')
+            if self.model is not None:
+                self.model.to(new_device)
+            self.device = new_device
+        
+        elif param_key == 'threshold':
+            self.threshold = self.get_param_value('threshold')
+
+# Usage
+module = MyCustomModule()
+result = module.process(torch.randn(10))
+```
+
+## Registry Class
+
+The `Registry` class manages module registration and retrieval.
+
+```python
+from utils.registry import Registry
+
+# Create a registry
+MY_MODULES = Registry('my_modules')
+register_my_module = MY_MODULES.register_module
+
+# Register a module
+@register_my_module('my_module')
+class MyModule:
+    pass
+
+# Get a registered module
+ModuleClass = MY_MODULES['my_module']
+instance = ModuleClass()
+```
+
+### Registry Methods
+
+<ParamField path="register_module" type="method">
+  Register a module class.
+  
+  **Parameters:**
+  - `name` (str | None): Registration name (defaults to class name)
+  - `force` (bool): Override existing registration
+  - `module` (type): Module class
+  
+  ```python
+  # As decorator
+  @REGISTRY.register_module('my_name')
+  class MyClass:
+      pass
+  
+  # As function
+  REGISTRY.register_module(name='my_name', module=MyClass)
+  ```
+</ParamField>
+
+<ParamField path="get" type="method">
+  Get a registered module class by name.
+  
+  **Parameters:**
+  - `key` (str): Module name
+  
+  **Returns:** Module class or None
+</ParamField>
+
+<ResponseField name="module_dict" type="dict">
+  Dictionary of all registered modules.
+</ResponseField>

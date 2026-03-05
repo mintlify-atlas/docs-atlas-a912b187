@@ -1,0 +1,367 @@
+---
+title: Installation
+description: Install BallonTranslator on Windows, macOS, or Linux with detailed instructions and troubleshooting tips.
+---
+
+# Installation
+
+BallonTranslator can be installed on Windows, macOS, and Linux. Choose the method that best fits your needs and technical comfort level.
+
+## System Requirements
+
+### Minimum Requirements
+
+- **OS**: Windows 10+, macOS 10.14+, or Linux (Ubuntu 20.04+ recommended)
+- **RAM**: 8GB (16GB recommended for better performance)
+- **Storage**: 5GB free space (for application + models)
+- **Python**: 3.8 - 3.12 (if running from source)
+
+### Recommended for Best Performance
+
+- **GPU**: NVIDIA GPU with 4GB+ VRAM (GTX 1060 or better)
+- **RAM**: 16GB or more
+- **Storage**: SSD for faster model loading
+
+<Note>
+  GPU acceleration is optional but highly recommended. The application will work on CPU-only systems, but processing will be significantly slower.
+</Note>
+
+## Windows Installation
+
+### Option 1: Pre-packaged Version (Recommended for Beginners)
+
+The easiest way to get started on Windows without installing Python manually.
+
+<Steps>
+  <Step title="Download the Package">
+    Download `BallonsTranslator_dev_src_with_gitpython.7z` from:
+    - [MEGA](https://mega.nz/folder/gmhmACoD#dkVlZ2nphOkU5-2ACb5dKw)
+    - [Google Drive](https://drive.google.com/drive/folders/1uElIYRLNakJj-YS0Kd3r3HE-wzeEvrWd?usp=sharing)
+  </Step>
+  
+  <Step title="Extract the Archive">
+    Extract the `.7z` file using [7-Zip](https://www.7-zip.org/) to your preferred location.
+    
+    ```bash
+    # The extracted folder will contain:
+    # - launch_win.bat
+    # - scripts/
+    # - ballontranslator/
+    # - and other files
+    ```
+  </Step>
+  
+  <Step title="Run the Application">
+    Double-click `launch_win.bat` to start BallonTranslator.
+    
+    <Note>
+      On first launch, the application will automatically download required libraries and AI models. This may take 10-30 minutes depending on your internet connection.
+    </Note>
+  </Step>
+  
+  <Step title="Manual Model Download (if needed)">
+    If automatic downloads fail, manually download the `data` folder and `ballontrans_pylibs_win.7z` from the same location and extract them to the program directory.
+  </Step>
+</Steps>
+
+<Warning>
+  **Windows 7 Users**: The pre-packaged version does not work on Windows 7. Please install [Python 3.8](https://www.python.org/downloads/release/python-3810/) and use Option 2 instead.
+</Warning>
+
+#### Updating the Pre-packaged Version
+
+To update to the latest version:
+
+```bash
+# Navigate to the installation directory and run:
+scripts\local_gitpull.bat
+```
+
+### Option 2: Run from Source
+
+For more control and easier updates, run directly from source code.
+
+<Steps>
+  <Step title="Install Prerequisites">
+    Install Python and Git:
+    
+    - **Python**: Download from [python.org](https://www.python.org/downloads/release/python-31011) (version 3.8 - 3.12)
+      <Warning>
+        Do NOT use Python from the Microsoft Store - download from python.org directly.
+      </Warning>
+      
+    - **Git**: Download from [git-scm.com](https://git-scm.com/downloads)
+    
+    During Python installation, make sure to check "Add Python to PATH".
+  </Step>
+  
+  <Step title="Clone the Repository">
+    Open Command Prompt or PowerShell and run:
+    
+    ```bash
+    git clone https://github.com/dmMaze/BallonsTranslator.git
+    cd BallonsTranslator
+    ```
+  </Step>
+  
+  <Step title="Launch the Application">
+    ```bash
+    python launch.py
+    ```
+    
+    On first run, this will:
+    - Install PyTorch and other dependencies
+    - Download required AI models (~2GB)
+    - Set up the environment
+  </Step>
+</Steps>
+
+#### Updating from Source
+
+```bash
+python launch.py --update
+```
+
+## macOS Installation
+
+### Running from Source (Recommended)
+
+<Steps>
+  <Step title="Install Prerequisites">
+    Install Homebrew (if not already installed):
+    
+    ```bash
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    ```
+    
+    Install Python and Git:
+    
+    ```bash
+    brew install python@3.11 git
+    ```
+  </Step>
+  
+  <Step title="Clone and Launch">
+    ```bash
+    git clone https://github.com/dmMaze/BallonsTranslator.git
+    cd BallonsTranslator
+    python3 launch.py
+    ```
+  </Step>
+</Steps>
+
+<Note>
+  **Apple Silicon (M1/M2/M3) Users**: The application will automatically use Metal acceleration for better performance. No additional configuration needed.
+</Note>
+
+### Building macOS Application (Advanced)
+
+You can build a standalone `.app` bundle, but this is experimental and may have issues. See the [macOS app build guide](https://github.com/dmMaze/BallonsTranslator/blob/dev/doc/macOS_app.md) for details.
+
+<Tip>
+  Running from source is currently the most stable method on macOS.
+</Tip>
+
+## Linux Installation
+
+<Steps>
+  <Step title="Install Dependencies">
+    **Ubuntu/Debian:**
+    ```bash
+    sudo apt update
+    sudo apt install python3 python3-pip git
+    ```
+    
+    **Fedora:**
+    ```bash
+    sudo dnf install python3 python3-pip git
+    ```
+    
+    **Arch Linux:**
+    ```bash
+    sudo pacman -S python python-pip git
+    ```
+  </Step>
+  
+  <Step title="Clone and Launch">
+    ```bash
+    git clone https://github.com/dmMaze/BallonsTranslator.git
+    cd BallonsTranslator
+    python3 launch.py
+    ```
+  </Step>
+</Steps>
+
+## GPU Acceleration Setup
+
+### NVIDIA CUDA
+
+For NVIDIA GPUs, CUDA acceleration is enabled automatically when PyTorch with CUDA support is installed.
+
+```bash
+# Force reinstall PyTorch with CUDA support:
+python launch.py --reinstall-torch
+```
+
+The launcher script automatically installs PyTorch with CUDA 11.8 support, which is compatible with most modern NVIDIA GPUs.
+
+### AMD ROCm (Windows)
+
+BallonTranslator supports AMD GPUs through two methods:
+
+<Accordion title="Method 1: ZLUDA (Compatible with more GPUs)">
+  <Steps>
+    <Step title="Update GPU Drivers">
+      Update to the latest AMD drivers (24.12.1 or newer recommended).
+      Download and install [AMD HIP SDK](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html).
+    </Step>
+    
+    <Step title="Download ZLUDA">
+      Download [ZLUDA](https://github.com/lshqqytiger/ZLUDA/releases) and extract to `C:\zluda`
+    </Step>
+    
+    <Step title="Configure Environment Variables">
+      Add these to your system PATH:
+      - `C:\zluda`
+      - `%HIP_PATH%bin`
+    </Step>
+    
+    <Step title="Replace CUDA Libraries">
+      Copy and rename files from `C:\zluda`:
+      
+      ```
+      cublas.dll → cublas64_11.dll
+      cusparse.dll → cusparse64_11.dll
+      nvrtc.dll → nvrtc64_112_0.dll
+      ```
+      
+      Replace the files in:
+      `BallonsTranslator\ballontrans_pylibs_win\Lib\site-packages\torch\lib\`
+    </Step>
+    
+    <Step title="First Run">
+      Launch the application and set OCR/Detection to use CUDA.
+      
+      <Warning>
+        Keep Image Inpainting on CPU mode when using ZLUDA.
+      </Warning>
+      
+      The first run will compile PTX files (5-10 minutes). Subsequent runs will be faster.
+    </Step>
+  </Steps>
+  
+  **Version Compatibility:**
+  
+  | Windows | HIP SDK | ZLUDA |
+  |---------|---------|-------|
+  | 11 | 7.1.1 | 3.9.6 |
+  | 10/11 | 6.4.2 | 3.9.5 |
+  | 10/11 | 6.2.4 | 3.9.5 |
+</Accordion>
+
+<Accordion title="Method 2: Native ROCm (RDNA3+ only)">
+  <Warning>
+    Requires Python 3.12, HIP SDK 6.4+, and AMD 2026.1.1 drivers. Only works with newer AMD GPUs (RX 7000 series and newer).
+  </Warning>
+  
+  Supported GPUs: RX 7900, RX 7800, RX 7700, RX 7600, RX 9070, RX 9060, PRO W7900, W7800, W7700
+  
+  ```bash
+  # Launch with AMD ROCm support:
+  launch_win_amd_nightly.bat
+  ```
+</Accordion>
+
+### Apple Silicon (M1/M2/M3)
+
+Metal acceleration is enabled automatically on Apple Silicon Macs. No additional setup required.
+
+## Troubleshooting
+
+### Installation Issues
+
+<AccordionGroup>
+  <Accordion title="Models fail to download automatically">
+    **Solution**: Manually download the `data` folder from:
+    - [MEGA](https://mega.nz/folder/gmhmACoD#dkVlZ2nphOkU5-2ACb5dKw)
+    - [Google Drive](https://drive.google.com/drive/folders/1uElIYRLNakJj-YS0Kd3r3HE-wzeEvrWd?usp=sharing)
+    
+    Extract it to the BallonTranslator source directory.
+  </Accordion>
+  
+  <Accordion title="'Python not found' error">
+    **Solution**: 
+    1. Ensure Python is installed from python.org (not Microsoft Store)
+    2. Check that Python is added to PATH during installation
+    3. Try running `python3` instead of `python`
+  </Accordion>
+  
+  <Accordion title="PyTorch installation fails">
+    **Solution**:
+    ```bash
+    # Reinstall PyTorch manually:
+    python -m pip install torch==2.7.1 torchvision==0.22.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cu118
+    ```
+  </Accordion>
+  
+  <Accordion title="Application crashes on startup">
+    **Solution**: Run from command line to see error messages:
+    
+    ```bash
+    python launch.py --debug
+    ```
+    
+    Check the logs in the terminal for specific errors.
+  </Accordion>
+  
+  <Accordion title="Third-party Input Method causes display bugs">
+    **Known Issue**: Some third-party input methods (IME) may cause display issues in the text editor.
+    
+    **Workaround**: Use system default input method when editing text. See [issue #76](https://github.com/dmMaze/BallonsTranslator/issues/76).
+  </Accordion>
+</AccordionGroup>
+
+### Performance Issues
+
+<AccordionGroup>
+  <Accordion title="Slow processing speed">
+    **Check GPU acceleration**:
+    1. Verify your GPU is detected
+    2. Ensure CUDA/ROCm is properly installed
+    3. Set Detection and OCR modules to use CUDA in settings
+    
+    **Enable on-demand loading** (Settings panel):
+    - Check "Load models on demand" to reduce memory usage
+  </Accordion>
+  
+  <Accordion title="Out of memory errors">
+    **Solutions**:
+    1. Close other GPU-intensive applications
+    2. Reduce batch size in settings
+    3. Enable "Low VRAM mode" for certain translators (like Sakura-13B)
+    4. Process smaller images or resize them first
+  </Accordion>
+</AccordionGroup>
+
+## Verifying Installation
+
+After installation, verify everything works:
+
+```bash
+# Check version and commit:
+python launch.py
+
+# Look for output like:
+# Python version: 3.11.x
+# Version: 1.4.0
+# Branch: dev
+# Commit hash: <commit-hash>
+```
+
+If the application launches successfully, you're ready to proceed to the [Quick Start Guide](/quickstart)!
+
+## Next Steps
+
+<Card title="Quick Start" icon="rocket" href="/quickstart">
+  Learn how to translate your first comic in under 5 minutes
+</Card>
