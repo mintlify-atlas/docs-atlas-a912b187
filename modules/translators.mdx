@@ -257,6 +257,101 @@ translator = YandexTranslator(
 
 </Accordion>
 
+<Accordion title="Youdao Translate">
+
+### Overview
+Chinese translation service by Youdao (有道翻译).
+
+### Setup
+
+1. Get API credentials from [Youdao AI](https://ai.youdao.com/)
+2. Configure in settings:
+
+```python
+from modules.translators import YoudaoTranslator
+
+translator = YoudaoTranslator(
+    lang_source='日本語',
+    lang_target='简体中文',
+    api_key='your-app-id',
+    app_secret='your-app-secret'
+)
+```
+
+### Parameters
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `api_key` | string | - | Youdao App ID (required) |
+| `app_secret` | string | - | Youdao App Secret (required) |
+
+### Supported Languages
+
+- Chinese (Simplified/Traditional)
+- Japanese, Korean
+- English, French, German, Spanish, Italian
+- Portuguese, Russian, Arabic, Vietnamese
+
+### Features
+
+- **Chinese-Optimized**: Excellent for Chinese translations
+- **Multi-language**: Supports many Asian and European languages
+- **Affordable**: Competitive pricing
+
+</Accordion>
+
+<Accordion title="Text Generation WebUI (TGW)">
+
+### Overview
+Connect to local [text-generation-webui](https://github.com/oobabooga/text-generation-webui) server for LLM-based translation.
+
+### Setup
+
+1. Install and run text-generation-webui
+2. Load your preferred translation model
+3. Configure server URL in BallonTranslator
+
+```python
+from modules.translators import TGWTranslator
+
+translator = TGWTranslator(
+    lang_source='日本語',
+    lang_target='简体中文',
+    app_url='http://127.0.0.1:5000',
+    timeout=30
+)
+```
+
+### Parameters
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `app_url` | string | - | TGW server URL (required) |
+| `timeout` | int | 30 | Request timeout in seconds |
+| `number_of_contexts` | int | 3 | Number of previous translations for context |
+| `system_prompt` | text | (default) | System instruction for the model |
+| `prompt` | text | (default) | Translation instruction template |
+| `max_tokens` | int | 200 | Maximum output length |
+| `temperature` | float | 0.6 | Sampling temperature |
+| `top_p` | float | 0.9 | Nucleus sampling parameter |
+| `top_k` | int | 20 | Top-K sampling parameter |
+
+### Features
+
+- **Local Control**: Run any LLM locally
+- **Customizable**: Full control over prompts and parameters
+- **Context-Aware**: Uses translation history for consistency
+- **Free**: No API costs, just hardware
+
+### Use Cases
+
+- Testing different translation models
+- Using uncensored/specialized models
+- Offline translation with custom models
+- Fine-tuned models for specific domains
+
+</Accordion>
+
 ## Offline Translation Models
 
 <Accordion title="Sugoi Translator (Japanese → English)">
@@ -309,6 +404,61 @@ translator = SugoiTranslator(
 - Japanese → English only
 - Requires significant disk space
 - GPU recommended for speed
+
+</Accordion>
+
+<Accordion title="ezTrans (Windows Only)">
+
+### Overview
+Windows-only offline translator for Japanese ↔ Korean translation.
+
+<Warning>
+Only available on Windows. Requires 32-bit translation engine files.
+</Warning>
+
+### Setup
+
+1. Download ezTrans engine files
+2. Place engine files in the appropriate directory
+3. Configure engine path in settings
+
+### Configuration
+
+```python
+from modules.translators import ezTransTranslator
+
+translator = ezTransTranslator(
+    lang_source='日本語',
+    lang_target='한국어',
+    engine_path='path/to/ezTransXP.exe',
+    engine_type='J2K',  # or 'K2J'
+    dat_path='path/to/J2KEngine.dat'
+)
+```
+
+### Parameters
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `engine_path` | string | - | Path to ezTrans engine executable |
+| `engine_type` | selector | J2K | Translation direction (J2K or K2J) |
+| `dat_path` | string | - | Path to engine data file |
+
+### Supported Languages
+
+- Japanese ↔ Korean only
+
+### Features
+
+- **Offline**: No internet required
+- **Bidirectional**: Japanese ↔ Korean
+- **Specialized**: Optimized for J-K translation pairs
+
+### Limitations
+
+- **Windows Only**: Requires 32-bit Windows or compatibility layer
+- **Limited Languages**: Only Japanese and Korean
+- **Setup Required**: Needs external engine files
 
 </Accordion>
 
