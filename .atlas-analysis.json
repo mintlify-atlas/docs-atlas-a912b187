@@ -1,0 +1,91 @@
+{
+  "projectType": "saas",
+  "projectName": "BallonTranslator",
+  "projectDescription": "Deep learning-powered comic and manga translation tool with automated detection, OCR, inpainting, and typesetting",
+  "theme": "maple",
+  "primaryColor": "#dc1404",
+  "lightColor": "#ec746c",
+  "darkColor": "#dc252d",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/automated-translation",
+              "features/image-editing",
+              "features/text-editing",
+              "features/keyboard-shortcuts"
+            ]
+          },
+          {
+            "group": "Modules",
+            "pages": [
+              "modules/text-detection",
+              "modules/ocr",
+              "modules/inpainting",
+              "modules/translators"
+            ]
+          },
+          {
+            "group": "Advanced",
+            "pages": [
+              "advanced/configuration",
+              "advanced/headless-mode",
+              "advanced/custom-translators",
+              "advanced/gpu-acceleration"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Module Reference",
+            "pages": [
+              "api/base-module",
+              "api/detectors",
+              "api/ocr-engines",
+              "api/inpainters",
+              "api/translator-api"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "One-click automated manga/comic translation",
+    "Deep learning text detection for Japanese, English, and Chinese",
+    "Multiple OCR engines (manga-ocr, MIT models, PaddleOCR)",
+    "AI-powered inpainting for text removal (AOT, LAMA, PatchMatch)",
+    "15+ translation services (Google, DeepL, ChatGPT, Sakura, Sugoi)",
+    "Rich text editor with WYSIWYG formatting",
+    "Image editing tools with mask and inpainting brush",
+    "Support for manga, comics, and webtoons",
+    "Headless mode for batch processing",
+    "GPU acceleration support (CUDA, ROCm)"
+  ],
+  "publicApiSurface": [
+    "launch.py - Main application entry point",
+    "modules.textdetector - Text detection module registry",
+    "modules.ocr - OCR module registry",
+    "modules.inpaint - Inpainting module registry",
+    "modules.translators - Translator module registry",
+    "ui.mainwindow.MainWindow - Primary application window",
+    "--headless - Command-line flag for GUI-less operation",
+    "--exec_dirs - Command-line flag for batch translation",
+    "config/config.json - Configuration file"
+  ]
+}
